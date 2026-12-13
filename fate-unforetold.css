@@ -53,11 +53,18 @@ nav{padding:14px 0;gap:4px}nav .brand{font-size:1.05rem}.brand img{width:36px;he
 /* Collection selector and episode catalog */
 .price-link{display:inline-block;margin:8px 0 8px 18px;font-size:.95rem}
 #stories,#pricing,#purchases,.collection{scroll-margin-top:1.2rem}
-.shelves{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
-.shelves a{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 18px;color:var(--paper);font-size:.94rem;font-weight:600;border-radius:30px;border:1px solid #c6e1f14a;text-decoration:none;min-height:44px}
-.shelves a span{font-size:.83em;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}
-.shelves a:hover{border-color:var(--gold);color:var(--gold)}
-.shelves a[aria-current]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.shelves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);margin:24px 0 42px}
+.shelves a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(152px,15vw,210px);padding:clamp(10px,1.2vw,18px);color:var(--gold);border-radius:12px;border:1px solid #c6e1f14a;text-decoration:none}
+.shelves img,.shelves a::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.shelves a::after{content:"";z-index:-1;background:linear-gradient(transparent 15%,#06121a44 40%,#06121aee 80%)}
+.shelves strong{font:500 clamp(1rem,1.6vw,1.38rem)/1.25 var(--face)}
+.shelves span,.collection-heading a,.back{font-size:.83rem}
+.shelves a:hover,.shelves a:focus-visible{border-color:var(--gold)}
+.shelves a:hover strong{color:var(--gold)}
+.collection-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 16px}
+.collection-heading a,.back{display:inline-block;padding:10px 0}
+.back{margin-top:16px}
+.collection+.collection{padding-top:16px}
 .collection{--tone:#9be6dd;margin:28px 0 46px}
 #brotherhood{--tone:#f1bd83}
 #dystopia{--tone:#8fe6d2}
@@ -82,10 +89,21 @@ nav{padding:14px 0;gap:4px}nav .brand{font-size:1.05rem}.brand img{width:36px;he
 .offers b{display:block;font:400 2.4rem/1.4 var(--face);color:var(--gold);margin:2px 0 6px}
 .offers p,.fine{font-size:.95rem}
 .reading{padding-top:12px}
-@media(min-width:1100px){#nursing .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){
+.collection .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#nursing .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid h4{font-size:1.45rem}
+.grid p{font-size:.94rem}
+}
+@media(max-width:880px){
+.shelves{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 30px}
+.shelves a{min-height:135px;padding:13px}
+.shelves a:last-child{grid-column:1/-1}
+.shelves a:last-child img{object-position:50% 37%}
+.shelves strong{font-size:1.15rem}
+}
 @media(max-width:720px){
-.shelves{gap:8px;margin:18px 0}
-.shelves a{font-size:.87rem;padding:7px 13px;gap:8px}
+.shelves strong{font-size:clamp(.97rem,4.4vw,1.15rem)}
 .price-link{margin:8px 12px 0 0;padding:5px 0}
 .hero .button{margin-right:14px}
 .grid{gap:24px}

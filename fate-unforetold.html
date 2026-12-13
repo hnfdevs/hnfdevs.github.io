@@ -6,7 +6,7 @@
 <meta property="og:description" content="Five collections. 22 stories. 118 endings. Where will your choices take you?">
 <meta property="og:image" content="https://hnfdevs.github.io/fu-north.jpg">
 <meta name="description" content="Explore 22 interactive stories and 118 endings across five collections on iPhone and iPad. Play one full story free and preview every other episode."><meta name="theme-color" content="#06121a">
-<link rel="icon" type="image/png" href="fu-icon.png"><link rel="stylesheet" href="fate-unforetold.css?v=22">
+<link rel="icon" type="image/png" href="fu-icon.png"><link rel="stylesheet" href="fate-unforetold.css?v=collections-2">
 </head><body>
 <nav aria-label="Main"><a class="brand" href="fate-unforetold.html"><img src="fu-icon.png" alt="">Fate Unforetold</a><div class="links"><a href="fate-unforetold.html" aria-current="page">Stories</a><a href="fate-unforetold-support.html">Support</a><a href="fate-unforetold-privacy.html">Privacy</a></div></nav>
 <main>
@@ -24,16 +24,16 @@
 </section>
 <section id="stories" aria-labelledby="stories-heading">
   <div class="eyebrow">5 collections · 22 stories · 118 endings</div>
-  <h2 id="stories-heading">Which story will you enter?</h2>
-  <div class="shelves" aria-label="Browse by collection" role="group">
-    <a href="#originals">Originals <span>4</span></a>
-    <a href="#brotherhood">Brotherhood <span>4</span></a>
-    <a href="#dystopia">Dystopia <span>4</span></a>
-    <a href="#school">High School <span>4</span></a>
-    <a href="#nursing">Nursing <span>6</span></a>
+  <h2 id="stories-heading">Explore all five collections</h2>
+  <div class="shelves" aria-label="Jump to a collection" role="navigation">
+    <a href="#originals"><img src="fu-signal.jpg" alt=""><strong>Originals</strong><span>4 stories</span></a>
+    <a href="#brotherhood"><img src="fu-mug.jpg" alt=""><strong>Brotherhood</strong><span>4 stories</span></a>
+    <a href="#dystopia"><img src="fu-rain.jpg" alt=""><strong>Dystopia</strong><span>4 stories</span></a>
+    <a href="#school"><img src="fu-dance.jpg" alt=""><strong>High School</strong><span>4 stories</span></a>
+    <a href="#nursing"><img src="fu-heat.jpg" alt=""><strong>Nursing</strong><span>6 stories</span></a>
   </div>
   <section class="collection" id="originals" aria-labelledby="originals-name">
-    <h3 id="originals-name">Originals</h3>
+    <div class="collection-heading"><h3 id="originals-name">Originals</h3><a href="#stories">All collections ↑</a></div>
     <p class="intro">Survive a crash, answer a call from a ghost, investigate a disappearance or make first contact.</p>
     <div class="grid">
       <article>
@@ -67,8 +67,8 @@
     </div>
   </section>
   <section class="collection" id="brotherhood" aria-labelledby="brotherhood-name">
-    <h3 id="brotherhood-name">Brotherhood</h3>
-    <p class="intro">Four U.S. veterans revisit the moments that bound them together, from a last bus in Kabul to a reunion on a stormy pier.</p>
+    <div class="collection-heading"><h3 id="brotherhood-name">Brotherhood</h3><a href="#stories">All collections ↑</a></div>
+    <p class="intro">A call at a Veterans Day reunion. A ship’s bell that never rang. Four U.S. veterans decide what to tell the people who remember the same events differently.</p>
     <div class="grid">
       <article>
         <div class="cover"><img loading="lazy" decoding="async" src="fu-mug.jpg" alt="Two Army veterans in a booth on a rainy Kansas night."><span>Free first act</span></div>
@@ -101,7 +101,7 @@
     </div>
   </section>
   <section class="collection" id="dystopia" aria-labelledby="dystopia-name">
-    <h3 id="dystopia-name">Dystopia</h3>
+    <div class="collection-heading"><h3 id="dystopia-name">Dystopia</h3><a href="#stories">All collections ↑</a></div>
     <p class="intro">Who owns the rain, your Sundays, your name or the street you grew up on? Decide which rules to break.</p>
     <div class="grid">
       <article>
@@ -135,7 +135,7 @@
     </div>
   </section>
   <section class="collection" id="school" aria-labelledby="school-name">
-    <h3 id="school-name">High School</h3>
+    <div class="collection-heading"><h3 id="school-name">High School</h3><a href="#stories">All collections ↑</a></div>
     <p class="intro">A hot mic, a school dance, a viral clip and a senior prank put friendships on the line.</p>
     <div class="grid">
       <article>
@@ -169,7 +169,7 @@
     </div>
   </section>
   <section class="collection" id="nursing" aria-labelledby="nursing-name">
-    <h3 id="nursing-name">Nursing</h3>
+    <div class="collection-heading"><h3 id="nursing-name">Nursing</h3><a href="#stories">All collections ↑</a></div>
     <p class="intro">Take the next shift in the ER, on a medical or surgical floor, in the ICU or as a nurse anesthetist. Each fictional case includes a debrief and clinical sources. These stories are for discussion. Follow qualified clinical guidance for real care.</p>
     <div class="grid">
       <article>
@@ -215,6 +215,7 @@
         <p class="outcomes">4 endings</p>
       </article>
     </div>
+    <a class="back" href="#stories">Back to all collections ↑</a>
   </section>
 </section>
 <section class="box pricing" id="pricing">
@@ -234,35 +235,5 @@
   <p>Designed for iPhone and iPad running iOS or iPadOS 17 or later. Read offline after installation. Connect to the App Store to buy or restore episodes.</p>
 </section>
 </main>
-<script>
-  // Without scripting, the collection links jump to the complete catalog below.
-  const shelves = Array.from(document.querySelectorAll('.shelves a'));
-  const sections = Array.from(document.querySelectorAll('.collection'));
-  function showShelf(id) {
-    for (const group of sections) group.hidden = group.id !== id;
-    for (const link of shelves) {
-      if (link.hash === '#' + id) link.setAttribute('aria-current','true');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  function matchLocation() {
-    const active = shelves.find(link => link.hash === location.hash);
-    if (active) {
-      showShelf(active.hash.slice(1));
-      document.getElementById('stories').scrollIntoView();
-    } else if (!document.querySelector('.shelves [aria-current]')) {
-      showShelf('originals');
-    }
-  }
-  for (const link of shelves) link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
-    matchLocation();
-  });
-  window.addEventListener('popstate',matchLocation);
-  window.addEventListener('hashchange',matchLocation);
-  matchLocation();
-</script>
 <footer><span>© 2026 hnfdevs</span><div class="links"><a href="fate-unforetold.html" aria-current="page">Stories</a><a href="fate-unforetold-support.html">Support</a><a href="fate-unforetold-privacy.html">Privacy</a></div></footer>
 </body></html>
