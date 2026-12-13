@@ -49,3 +49,47 @@ nav{padding:14px 0;gap:4px}nav .brand{font-size:1.05rem}.brand img{width:36px;he
 .hero h1{font-size:clamp(2.8rem,10.4vw,4.6rem);margin-bottom:18px}.hero h1 span{display:inline}
 .grid{grid-template-columns:1fr;gap:18px}footer{margin-top:26px}.links{gap:18px}
 }
+
+/* Collection selector and episode catalog */
+.price-link{display:inline-block;margin:8px 0 8px 18px;font-size:.95rem}
+#stories,#pricing,#purchases,.collection{scroll-margin-top:1.2rem}
+.shelves{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+.shelves a{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 18px;color:var(--paper);font-size:.94rem;font-weight:600;border-radius:30px;border:1px solid #c6e1f14a;text-decoration:none;min-height:44px}
+.shelves a span{font-size:.83em;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}
+.shelves a:hover{border-color:var(--gold);color:var(--gold)}
+.shelves a[aria-current]{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.collection{--tone:#9be6dd;margin:28px 0 46px}
+#brotherhood{--tone:#f1bd83}
+#dystopia{--tone:#8fe6d2}
+#school{--tone:#ffb6d2}
+#nursing{--tone:#92d5ff}
+.collection h3{color:var(--tone)}
+.intro,.reading{max-width:75ch}
+.collection .intro{margin-top:10px}
+.grid{gap:36px 25px;margin-top:24px}
+.grid article{display:flex;flex-direction:column;border-bottom:1px solid var(--edge);padding:0 0 20px}
+.cover{position:relative;margin-bottom:18px}
+.cover img{aspect-ratio:1.8;object-fit:cover;margin:0}
+.cover span{position:absolute;top:12px;right:12px;line-height:1.35;font-size:.76rem;font-weight:630;background:#06121ae6;padding:6px 12px;border-radius:18px;color:var(--paper)}
+.genre,.outcomes{color:var(--tone);font-size:.82rem;font-weight:600}
+.genre{text-transform:uppercase;letter-spacing:.11em;font-size:.73rem}
+.grid h4{font:400 clamp(1.45rem,2.3vw,1.95rem)/1.13 var(--face);margin:8px 0 10px;text-wrap:balance}
+.grid p{line-height:1.53}
+.grid .outcomes{margin-top:auto;padding-top:14px}
+.pricing h2{margin-top:10px}
+.offers{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;margin:26px 0;padding:24px 0;border-block:1px solid var(--edge)}
+.offers h3{font-size:1.42rem;margin:0}
+.offers b{display:block;font:400 2.4rem/1.4 var(--face);color:var(--gold);margin:2px 0 6px}
+.offers p,.fine{font-size:.95rem}
+.reading{padding-top:12px}
+@media(min-width:1100px){#nursing .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){
+.shelves{gap:8px;margin:18px 0}
+.shelves a{font-size:.87rem;padding:7px 13px;gap:8px}
+.price-link{margin:8px 12px 0 0;padding:5px 0}
+.hero .button{margin-right:14px}
+.grid{gap:24px}
+.offers{grid-template-columns:1fr;gap:26px}
+#stories{padding-top:28px}
+.hero h1 span{white-space:nowrap}
+}
