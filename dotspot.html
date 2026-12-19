@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b343a">
 <title>DotSpot: Color by Pixel • hnfdevs</title>
-<meta name="description" content="Relax with 283 color-by-number pictures, 14 themes, saved progress and animated replays on iPhone and iPad. Try a coloring preview.">
+<meta name="description" content="Try a color-by-number preview, explore 283 pictures and learn about DotSpot 1.1 photo puzzles, planet challenges and privacy on iPhone and iPad.">
 <link rel="icon" href="dotspot-icon.jpg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fffaf3;color:#122f34;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;line-height:1.5}a{color:inherit;text-underline-offset:4px}main,header,footer{width:min(1140px,91%);margin:auto}header,nav,.row,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:18px}header{height:88px;border-bottom:1px solid #30274320}.logo{white-space:nowrap;display:flex;align-items:center;font-size:32px;letter-spacing:-.065em;font-weight:800;text-decoration:none;color:#08655f}.logo span{color:#ab4819}nav a,footer a{font-weight:700;text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}nav{gap:30px}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:64px 0 76px}.eyebrow{color:#08655f;letter-spacing:.14em;font-size:.78rem;font-weight:750;text-transform:uppercase}h1,h2,h3,p{margin:0}h1,h2{line-height:1.03;letter-spacing:-.055em;font-weight:750}h1{font-size:clamp(44px,6.6vw,83px);margin:20px 0 24px}h1 em{color:#08655f;font-style:normal}p{color:#435d60;max-width:56ch;font-size:1.08rem}.intro p{font-size:clamp(1rem,1.5vw,1.23rem);max-width:39ch}.cta{display:inline-block;padding:15px 23px;background:#08655f;color:#fff;text-decoration:none;font-weight:760;border-radius:28px;margin:24px 0}.facts{display:flex;gap:15px;font-weight:680;color:#425d62;font-size:.95rem}.facts b{color:#ab4819}.art{background:white;border-radius:34px;padding:18px;box-shadow:0 20px 60px #12383b20,0 3px 0 #c5dad4;border:1px solid #e1f0ec;max-width:470px;width:100%;justify-self:center;position:relative}.art:before{content:"";position:absolute;inset:0;z-index:-1;background:#ffbc69;transform:rotate(5deg);border-radius:35px}.canvas{position:relative;overflow:hidden;aspect-ratio:1;border-radius:22px;background:#f6f0e8;--fill:58%}.canvas img,canvas{height:100%;width:100%;position:absolute;inset:0}.canvas.is-ready img{clip-path:inset(0 calc(100% - var(--fill)) 0 0)}.canvas.is-ready:after{content:"";position:absolute;pointer-events:none;left:var(--fill);top:0;width:3px;height:100%;background:white}.controls[hidden]{display:none}.controls{padding:14px 6px 0;font-size:.9rem;font-weight:750;gap:12px}.controls input{width:100%;min-width:0;accent-color:#08655f;cursor:ew-resize;min-height:32px}.gallery{padding:44px 0;border-top:1px solid #30274320}h2{font-size:clamp(34px,4.5vw,54px);margin:8px 0 16px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px 16px;margin:30px 0 10px}.card{min-width:0}.thumb{position:relative;background:#e1f0ec;aspect-ratio:1;overflow:hidden;border-radius:20px}.thumb img{width:100%;height:100%;object-fit:cover}.thumb.simple img{object-fit:contain;padding:10px}.card h3{font-size:1.04rem;line-height:1.25;letter-spacing:-.02em;margin:10px 0 3px}.card small{color:#435d60}.badge{position:absolute;top:10px;left:10px;border-radius:20px;background:#fffdf7;color:#124d4c;font-size:11px;font-weight:750;padding:4px 9px;letter-spacing:.08em}.steps{border-radius:28px;background:#0c363b;padding:34px;color:white;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.steps h3{font-size:1.23rem;letter-spacing:-.02em;margin-bottom:10px}.steps p{color:#e1f0ec;font-size:1rem}.steps b{color:#ffbc69;margin-right:6px}.info{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:60px 0}.info h2{font-size:32px}.info p{font-size:1rem;margin:12px 0}.info a{font-weight:700;color:#08655f}footer{border-top:1px solid #30274320;padding:25px 0;color:#435d60;font-size:14px}a:focus-visible,input:focus-visible{outline:4px solid #d97428;outline-offset:4px}
@@ -26,6 +26,13 @@ header{width:100%;padding-inline:max(4.5%,calc((100% - 1140px)/2));background:#0
 @media(max-width:350px){.logo{font-size:21px}.icon{width:30px;height:30px}nav{gap:9px;font-size:.75rem}}
 @media(max-width:940px){.info{gap:30px}.info section{min-width:0;overflow-wrap:anywhere}}
 @media(max-width:695px){.profiles{margin-top:8px}.gallery{padding-bottom:28px}}
+  .journey{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(18px,4vw,54px);padding:clamp(22px,4vw,50px);background:#0b343a;color:#fffaf3;border-radius:30px;margin:20px 0 44px}
+  .journey .eyebrow,.journey strong{color:#ffc16b}.journey h2{margin:12px 0;color:#fffaf3;line-height:1.08}
+  .journey p{font-size:1rem;line-height:1.55;color:#f6f4ed;margin:12px 0}
+  .journey img{width:100%;height:auto;display:block}.journey>div{min-width:0}
+  .journey a{color:#bce9df}.intro .store{font-weight:700;display:inline-block;margin:10px 12px 10px 0}
+  .info h3{font-size:1.05rem;margin:1.25em 0 .2em}.info h3+p{margin-top:0}
+  @media(max-width:740px){.journey{grid-template-columns:1fr}.journey img{max-width:430px;margin:auto}.journey h2{font-size:2rem}}
 </style>
 </head>
 <body id="top">
@@ -35,22 +42,31 @@ header{width:100%;padding-inline:max(4.5%,calc((100% - 1140px)/2));background:#0
 <div class="intro"><div class="eyebrow">Color by Pixel &nbsp;·&nbsp; iPhone &amp; iPad</div>
 <h1>A quiet moment<br>in <em>full color.</em></h1>
 <p>Pick a number and sweep across its matching squares. Watch a tiger’s stripes, a mountain lake or a sunlit garden appear under your fingertips.</p>
-<a class="cta" href="#pictures">Explore the pictures &nbsp; ↓</a>
-<div class="facts"><span><b>283</b> pictures</span><span><b>14</b> themes</span><span><b>4</b> local profiles</span></div></div>
+<a class="cta" href="https://apps.apple.com/app/id6846897600">View on the App Store ↗</a><br>
+<a class="store" href="#release">Explore version 1.1 ↓</a>
+<div class="facts"><span><b>283</b> pictures</span><span><b>15</b> collections</span><span><b>4</b> local profiles</span></div></div>
 <div class="art"><div class="canvas" id="reveal"><canvas width="576" height="576" aria-hidden="true"></canvas><img fetchpriority="high" decoding="async" src="dotspot-preview.jpg" alt="Bengal tiger coloring preview"></div>
 <div class="controls" hidden><span>Numbers</span><input id="slider" min="0" max="100" type="range" value="58" aria-label="Reveal the colored tiger"><span>Color</span></div></div>
 </section>
+<section id="release" class="journey">
+<div><div class="eyebrow">Inside DotSpot 1.1</div>
+<h2>From your camera to the cosmos.</h2>
+<p><strong>Color your own photos.</strong> Take a picture or choose one from Photos. Keep the whole frame, pick a detail level from 1 to 10 and start coloring. At 10, every square reveals the real textures and shading of your photo.</p>
+<p><strong>Start as an Earth Scout.</strong> Finish a new picture to earn coins and a chance to level up. At every twelfth level, finish a free planet puzzle before watching a rewarded ad to claim its medal. Collect all twelve worlds and start another voyage.</p>
+<p><a href="#support">How coins and rewards work</a> &nbsp; · &nbsp; <a href="#privacy">Photo privacy</a></p></div>
+<img src="dotspot-medals.png" loading="lazy" decoding="async" width="1448" height="1086" alt="Twelve collectible medals showing Earth, the Moon, Venus, Mercury, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Aurora and Nova">
+</section>
 <section id="pictures" class="gallery"><div class="eyebrow">The picture gallery</div><h2>Find your next favorite.</h2>
 <p>Explore 14 themed collections with 20 pictures each, plus the three original characters in First Friends.</p>
-<div class="grid"><article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-wildlife.jpg" alt=""><span class="badge">NEW</span></div><h3>Wildlife</h3><small>20 pictures</small></article>
-<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-parks.jpg" alt=""><span class="badge">NEW</span></div><h3>Parks &amp; Landscapes</h3><small>20 pictures</small></article>
-<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-cars.jpg" alt=""><span class="badge">NEW</span></div><h3>Classic Cars</h3><small>20 pictures</small></article>
-<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-beaches.jpg" alt=""><span class="badge">NEW</span></div><h3>Tropical Beaches</h3><small>20 pictures</small></article>
-<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-gardens.jpg" alt=""><span class="badge">NEW</span></div><h3>Flowers &amp; Gardens</h3><small>20 pictures</small></article>
-<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-cities.jpg" alt=""><span class="badge">NEW</span></div><h3>European Cities</h3><small>20 pictures</small></article>
-<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-mandalas.jpg" alt=""><span class="badge">NEW</span></div><h3>Intricate Mandalas</h3><small>20 pictures</small></article>
-<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-golf.jpg" alt=""><span class="badge">NEW</span></div><h3>Golf Courses</h3><small>20 pictures</small></article>
-<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-cabins.jpg" alt=""><span class="badge">NEW</span></div><h3>Cabins &amp; Seasons</h3><small>20 pictures</small></article>
+<div class="grid"><article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-wildlife.jpg" alt=""></div><h3>Wildlife</h3><small>20 pictures</small></article>
+<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-parks.jpg" alt=""></div><h3>Parks &amp; Landscapes</h3><small>20 pictures</small></article>
+<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-cars.jpg" alt=""></div><h3>Classic Cars</h3><small>20 pictures</small></article>
+<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-beaches.jpg" alt=""></div><h3>Tropical Beaches</h3><small>20 pictures</small></article>
+<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-gardens.jpg" alt=""></div><h3>Flowers &amp; Gardens</h3><small>20 pictures</small></article>
+<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-cities.jpg" alt=""></div><h3>European Cities</h3><small>20 pictures</small></article>
+<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-mandalas.jpg" alt=""></div><h3>Intricate Mandalas</h3><small>20 pictures</small></article>
+<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-golf.jpg" alt=""></div><h3>Golf Courses</h3><small>20 pictures</small></article>
+<article class="card"><div class="thumb"><img loading="lazy" decoding="async" src="dotspot-cabins.jpg" alt=""></div><h3>Cabins &amp; Seasons</h3><small>20 pictures</small></article>
 <article class="card"><div class="thumb simple"><img loading="lazy" decoding="async" src="dotspot-friends.png" alt=""></div><h3>First Friends</h3><small>3 pictures</small></article>
 <article class="card"><div class="thumb simple"><img loading="lazy" decoding="async" src="dotspot-pets.png" alt=""></div><h3>Pets</h3><small>20 pictures</small></article>
 <article class="card"><div class="thumb simple"><img loading="lazy" decoding="async" src="dotspot-princesses.png" alt=""></div><h3>Princesses &amp; Castles</h3><small>20 pictures</small></article>
@@ -69,14 +85,24 @@ header{width:100%;padding-inline:max(4.5%,calc((100% - 1140px)/2));background:#0
 <li><img src="dotspot-koala.jpg" loading="lazy" decoding="async" alt="">Koala</li>
 <li><img src="dotspot-wolf.jpg" loading="lazy" decoding="async" alt="">Wolf</li>
 </ul></section>
-<section class="steps"><div><h3><b>01</b> Find your color</h3><p>Follow the softly tinted squares. Pinch to zoom in or tap the lightbulb to find the next match.</p></div>
+<section class="steps"><div><h3><b>01</b> Find your color</h3><p>Tap a darker matching square or swipe ten squares wide in version 1.1. Pinch to zoom, or tap the lightbulb for a hint.</p></div>
 <div><h3><b>02</b> Set your own pace</h3><p>Color offline and come back whenever you like. Your progress stays on your device.</p></div>
-<div><h3><b>03</b> Watch it unfold</h3><p>See your brushstrokes in a time-lapse, then watch the finished picture move. Replay either one whenever you like.</p></div></section>
+<div><h3><b>03</b> Watch it unfold</h3><p>Replay your brushstrokes in a time-lapse. The 283 gallery pictures also come to life with a short animation.</p></div></section>
 <div class="info">
-<section id="support"><h2>Support</h2><p>Tap your portrait in the top right to choose another picture. Tap <strong>Switch profile</strong> to open a different album. Changing your portrait keeps your progress. Drag with two fingers to move a zoomed picture. In Settings, turn off brush pulses or choose a haptic style on supported devices.</p><p>For help, email <a href="mailto:hnfdevs@gmail.com?subject=DotSpot%20Support">hnfdevs@gmail.com</a> with your device model and a description of the issue. Please leave out personal details.</p></section>
+<section id="support"><h2>Support</h2><p>Tap your portrait in the top right to choose another picture. Tap <strong>Switch profile</strong> to open a different album. Changing your portrait keeps your progress. Drag with two fingers to move a zoomed picture. In Settings, turn off brush pulses or choose a haptic style on supported devices.</p><h3>What can I unlock?</h3>
+<p>In 1.1, choose your first gallery picture free. Each first finish earns 20 coins for a gallery or planet picture, or 15 for a personal photo. Every completed theme and every 12 unique pictures add 50 coins and another level-up opportunity each. Spend 10 coins to keep another picture. Coins have no cash value.</p>
+<h3>Where are the rewards?</h3>
+<p>Tap the level bar or lightning bolt. Watch one rewarded ad per level. Each medal also needs a planet puzzle. Other optional ads can double your latest payout once, open a premium picture, restore a streak after one missed day or give you a daily mystery gift of 5, 10 or 15 coins with equal chances. Super Brush paints 20 squares wide for 60 seconds from your first swipe.</p>
+<h3>Why is an ad unavailable?</h3>
+<p>Rewarded ads need an internet connection and available inventory. Check Settings for ad status. Skipping an ad leaves your coins and earned level-up opportunities intact. You can keep coloring offline.</p>
+<p>For help, email <a href="mailto:hnfdevs@gmail.com?subject=DotSpot%20Support">hnfdevs@gmail.com</a> with your device model and a description of the issue. Please leave out personal details.</p></section>
 <section id="privacy"><h2>App privacy</h2>
 <p>DotSpot saves your profile picture, drawings, progress, replays and preferences on your device. You can color offline without an account. Starting a picture over replaces its progress. Deleting the app removes local saves.</p>
-<p><strong>Advertising.</strong> The App Store version may show a Google AdMob ad when you leave the recap for every second picture you finish. DotSpot requests nonpersonalized ads rated for general audiences. We don’t send your drawings, replays or profile selections to Google.</p>
+<h3>Camera and photos in version 1.1</h3>
+<p>DotSpot uses the camera only when you choose it. The system photo picker lets you choose an image without giving access to your entire library. Processing happens on your device. DotSpot saves the grid, colors and strokes in the current profile. At detail 10 it also saves a full-frame color copy without the original camera metadata. Local profiles are accessible to people using the same device.</p>
+<p>Delete a puzzle in <strong>My photos</strong> to remove the puzzle, its copy and replay. Your original remains in Photos. A local fingerprint of the image remains in your profile so the same photo earns a reward only once. Your balance, streak, unlocks, levels, reward dates and timers are also stored locally. DotSpot does not send your photos or fingerprints to the developer or ad provider.</p>
+<h3>Advertising and consent</h3>
+<p>DotSpot offers optional Google AdMob videos for in-game rewards. A separate ad may appear when you leave the recap after every second regular completion. Planet challenges have no recap ad. DotSpot requests nonpersonalized ads rated for general audiences. We don’t send your drawings, replays or profile selections to Google.</p>
 <p>Google’s ad and consent services may process your IP address, approximate location, device identifiers, interactions with ads, privacy choices and diagnostic data to serve and measure ads, prevent fraud and improve performance. Learn <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a> and read <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
 <p><strong>Your choices.</strong> When available, open Settings and select <strong>Ad privacy options</strong> to review your choices. To flag inappropriate content, select <strong>Report an ad</strong> or email <a href="mailto:hnfdevs@gmail.com?subject=DotSpot%20privacy">hnfdevs@gmail.com</a>. We use your email address and message to respond to your request.</p>
 </section>
