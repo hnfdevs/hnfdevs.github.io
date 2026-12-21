@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), dialog=$('dialog'), inside=$('#inside')
 const icon=s=>'<svg aria-hidden="true"><use href="#'+s+'"/></svg>'
 const path=(i,v=1,folder='thumb')=>folder+'/'+String(i+1).padStart(2,'0')+'-'+v+'.jpg'
-let mix=new Set([0,1,2]), category='All', slide=0, toastTimer, prepared, version=0
+let mix=new Set([0,1,20]), category='All', format='All styles', toastTimer, prepared, version=0
 try{let a=JSON.parse(localStorage.lockpayMix||'null');if(Array.isArray(a)&&a.every(i=>Number.isInteger(i)&&themes[i]))mix=new Set(a)}catch{}
 const title=n=>n+' theme'+(n===1?'':'s')+' · '+n*3+' wallpapers'
 function notify(s){$('#message').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#message').textContent='',2000)}
@@ -28,12 +28,27 @@ function sync(){
 }
 function toggle(i){if(mix.has(i))mix.delete(i);else mix.add(i);sync()}
 function gallery(){
-  const ids=themes.map((t,i)=>i).filter(i=>category==='All'||themes[i].category===category)
+  const ids=themes.map((t,i)=>i)
+    .filter(i=>(category==='All'||themes[i].category===category)
+      &&(format==='All styles'||!!themes[i].photo===(format==='Photorealistic')))
+    .sort((a,b)=>Number(!!themes[b].photo)-Number(!!themes[a].photo))
+  $('#fiction').hidden=format==='Illustrated'
   $('#count').textContent=title(ids.length)
   $('#gallery').innerHTML=ids.map(i=>'<article class="tile"><button class="art" data-view="'+i+'"><span><img loading="lazy" alt="" src="'+path(i)+'"></span><b>'+themes[i].name+'</b><small>'+themes[i].style+'</small></button><button class="circle" data-add="'+i+'"></button></article>').join('')
   document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{toggle(+b.dataset.add);notify(mix.size+' in my mix')})
   document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>preview(+b.dataset.view,1))
   sync()
+}
+for(const name of ['All styles','Photorealistic','Illustrated']){
+ const b=document.createElement('button')
+ b.textContent=name
+ b.setAttribute('aria-pressed',String(name===format))
+ b.onclick=()=>{
+   format=name
+   for(const btn of $('.formats').children)btn.setAttribute('aria-pressed',String(b===btn))
+   gallery()
+ }
+ $('.formats').append(b)
 }
 for(const s of ['All','Nature','Bold','Abstract','Leisure','Space']){
  const b=document.createElement('button');b.textContent=s;b.classList.toggle('active',s===category);b.setAttribute('aria-pressed',String(s===category))
@@ -41,7 +56,7 @@ for(const s of ['All','Nature','Bold','Abstract','Leisure','Space']){
  $('.filters').append(b)
 }
 function preview(i,v){
- openPanel('<h2>'+themes[i].name+'</h2><small>'+themes[i].style+' · '+v+' of 3</small><div class="preview"><button aria-label="Previous" class="circle prev">'+icon('right')+'</button><img alt="'+themes[i].name+' wallpaper '+v+'" src="'+path(i,v)+'"><button aria-label="Next" class="circle next">'+icon('right')+'</button></div><button class="primary change">'+(mix.has(i)?'Remove from my mix':'Add theme to my mix')+'</button><a class="text" download href="'+path(i,v,'art')+'">Save this wallpaper</a>')
+ openPanel('<h2>'+themes[i].name+'</h2><small>'+themes[i].style+(themes[i].photo?' · AI scene':'')+' · '+v+' of 3</small><div class="preview"><button aria-label="Previous" class="circle prev">'+icon('right')+'</button><img alt="'+themes[i].name+' wallpaper '+v+'" src="'+path(i,v)+'"><button aria-label="Next" class="circle next">'+icon('right')+'</button></div><button class="primary change">'+(mix.has(i)?'Remove from my mix':'Add theme to my mix')+'</button><a class="text" download="'+themes[i].name+'-'+v+'.jpg" href="'+path(i,v,'art')+'">Save this wallpaper</a>')
  $('.next').onclick=()=>preview(i,v%3+1);$('.prev').onclick=()=>preview(i,(v+1)%3+1)
  $('.change').onclick=()=>{toggle(i);dialog.close();notify(mix.size+' in my mix')}
 }
@@ -49,12 +64,12 @@ function showMix(){
  openPanel('<h2>My mix</h2><small>'+title(mix.size)+'</small><div class="mixlist">'+[...mix].map(i=>'<div class="mixrow"><img src="'+path(i)+'" alt=""><b>'+themes[i].name+'</b><button class="circle" aria-label="Remove '+themes[i].name+'" data-remove="'+i+'">'+icon('plus')+'</button></div>').join('')+'</div><button class="primary get" '+(mix.size?'':'disabled')+'>'+icon('download')+'Set up LockPay</button><button class="text browse">Browse themes</button><button class="text clear">'+(mix.size?'Clear mix':'Restore starter mix')+'</button>')
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{toggle(+b.dataset.remove);showMix()})
  $('.browse').onclick=()=>{dialog.close();location.hash='themes'}
- $('.clear').onclick=()=>{mix=mix.size?new Set():new Set([0,1,2]);sync();showMix()}
+ $('.clear').onclick=()=>{mix=mix.size?new Set():new Set([0,1,20]);sync();showMix()}
  $('.get').onclick=install
 }
 $('#mix').onclick=showMix
 document.querySelectorAll('.guide').forEach(b=>b.onclick=()=>$('#instructions').scrollIntoView())
-const phones=[1,0,2]
+const phones=[1,20,0]
 $('#phones').innerHTML=phones.map(i=>'<button class="phone" aria-label="Shuffle '+themes[i].name+' preview"><span class="screen '+(i===0?'dark':'')+'"><img src="'+path(i)+'" alt=""><span class="clock"><span></span><strong></strong></span></span></button>').join('')
 function tick(){const date=new Date();document.querySelectorAll('.clock').forEach(c=>{c.firstChild.textContent=date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});c.lastChild.textContent=(date.getHours()%12||12)+':'+String(date.getMinutes()).padStart(2,'0')})}
 tick();setInterval(tick,15000)

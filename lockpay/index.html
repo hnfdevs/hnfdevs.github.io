@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LockPay — A fresh view with every tap</title>
-<meta name="description" content="Mix 20 original wallpaper themes for iPhone. Choose your art, save it to Photos and tap to shuffle.">
-<meta name="theme-color" content="#fcfbf8"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<meta name="description" content="Mix 40 original wallpaper themes for iPhone. Choose your art, save it to Photos and tap to shuffle.">
+<meta name="theme-color" content="#fcfbf8"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=2">
 </head><body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
@@ -21,7 +21,7 @@
 <div class="copy">
 <div class="eyebrow"><span></span> iPhone wallpapers</div>
 <h1>A fresh view<br>with every <em>tap.</em></h1>
-<p>Mix your favorite art styles. Tap your Lock Screen to shuffle between them.</p>
+<p>Mix illustrations with photorealistic scenes. Tap your Lock Screen to shuffle between them.</p>
 <div class="actions"><button class="primary install"><svg><use href="#download"/></svg>Set up LockPay</button><button class="guide">How it works <svg><use href="#right"/></svg></button></div>
 <small id="summary" aria-live="polite"></small>
 </div>
@@ -30,8 +30,10 @@
 <div id="phones"></div>
 </div>
 </section>
-<section id="themes"><div class="row"><h2>Explore themes</h2><span id="count"></span></div>
+<section id="themes"><div class="row"><h2>Explore themes</h2><span id="count" aria-live="polite"></span></div>
+<div class="formats" role="group" aria-label="Art style"></div>
 <div class="filters" aria-label="Filter themes"></div>
+<p class="caption" id="fiction">Photorealistic wallpapers depict fictional scenes created with AI.</p>
 <div id="gallery"></div>
 </section>
 <section id="instructions"><h2>How it works</h2>
@@ -43,8 +45,8 @@
 <details><summary>What stays on my device?</summary>Your theme choices stay in this browser. We don't request access to your photo library or collect your age. GitHub Pages hosts this demo and serves the artwork.</details>
 </section>
 </main>
-<footer><a href="#top" class="brand"><img width="29" height="29" src="mark.svg" alt="">LockPay</a><span>Free preview · 20 themes · 60 wallpapers</span></footer>
+<footer><a href="#top" class="brand"><img width="29" height="29" src="mark.svg" alt="">LockPay</a><span>Free preview · 40 themes · 120 wallpapers</span></footer>
 <dialog><button class="close circle" aria-label="Close"><svg><use href="#plus"/></svg></button><div id="inside"></div></dialog>
 <div role="status" id="message"></div>
-<script src="themes.js"></script><script src="app.js"></script>
+<script src="themes.js?v=2"></script><script src="app.js?v=2"></script>
 </body></html>
