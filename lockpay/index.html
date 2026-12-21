@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LockPay — A fresh view with every tap</title>
-<meta name="description" content="Mix 40 original wallpaper themes for iPhone. Choose your art, save it to Photos and tap to shuffle.">
-<meta name="theme-color" content="#fcfbf8"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=2">
+<meta name="description" content="Mix 40 original wallpaper themes for iPhone and MacBook. Choose your art, save it to Photos and tap to shuffle.">
+<meta name="theme-color" content="#fcfbf8"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=3">
 </head><body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
@@ -19,7 +19,10 @@
 <main id="top">
 <section class="hero">
 <div class="copy">
-<div class="eyebrow"><span></span> iPhone wallpapers</div>
+<div class="devices" role="group" aria-label="Choose your wallpaper device">
+<button data-device="iphone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg>iPhone</button>
+<button data-device="mac"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 20h22"/></svg>MacBook</button>
+</div>
 <h1>A fresh view<br>with every <em>tap.</em></h1>
 <p>Mix illustrations with photorealistic scenes. Tap your Lock Screen to shuffle between them.</p>
 <div class="actions"><button class="primary install"><svg><use href="#download"/></svg>Set up LockPay</button><button class="guide">How it works <svg><use href="#right"/></svg></button></div>
@@ -28,6 +31,8 @@
 <div class="display">
 <svg class="star s1"><use href="#spark"/></svg><svg class="star s2"><use href="#spark"/></svg><svg class="star s3"><use href="#spark"/></svg>
 <div id="phones"></div>
+<button id="laptop" aria-label="Show next MacBook wallpaper"><span class="lid"><img alt=""><span class="notch"></span></span><span class="base"></span></button>
+<div class="scene"><button class="previous" aria-label="Previous desktop scene"><svg><use href="#right"/></svg></button><span aria-live="polite"></span><button class="advance" aria-label="Next desktop scene"><svg><use href="#right"/></svg></button></div>
 </div>
 </section>
 <section id="themes"><div class="row"><h2>Explore themes</h2><span id="count" aria-live="polite"></span></div>
@@ -37,16 +42,18 @@
 <div id="gallery"></div>
 </section>
 <section id="instructions"><h2>How it works</h2>
-<div class="steps"><div><b>01</b><h3>Make your mix</h3>Tap + to add a theme. Each one comes with three original wallpapers. Tap the artwork to preview all three.</div>
+<div class="desktop-steps steps"><div><b>01</b><h3>Choose your scenes</h3>Use + to add themes to your mix. Each theme has one wide desktop wallpaper. Choose two or more for rotation.</div><div><b>02</b><h3>Save the folder</h3>Download your Mac mix. Double-click the ZIP in Finder, then move the extracted folder to Pictures so it stays available.</div><div><b>03</b><h3>Set up rotation</h3>Open System Settings → Wallpaper. Under Your Photos, use Choose Folder to select the extracted folder. Choose the shuffle option and set your interval.</div></div>
+<details class="mac-help"><summary>Can I change the mix later?</summary>Yes. Download the new mix and select its folder in Wallpaper settings. macOS handles timed rotation. This site doesn’t change your settings or monitor your desktop. <a href="https://support.apple.com/guide/mac-help/mchlp3013/mac" target="_blank" rel="noopener">Apple’s wallpaper guide ↗</a></details>
+<div class="steps phone-steps"><div><b>01</b><h3>Make your mix</h3>Tap + to add a theme. Each one comes with three original wallpapers. Tap the artwork to preview all three.</div>
 <div><b>02</b><h3>Save to Photos</h3>Tap Set up LockPay, then Save Images on iPhone. If you get a ZIP, open it in Files, select the images and use Share → Save Images.</div>
 <div><b>03</b><h3>Choose On Tap</h3>In Settings → Wallpaper → Add New Wallpaper, choose Photo Shuffle → Select Photos Manually. Pick the saved images, set the frequency to On Tap and tap Add.</div></div>
-<details><summary>Will my mix update automatically?</summary>Photo Shuffle cycles through your saved images. To add more later, save a new mix and update your selection. You can also put the images in a Photos album and choose that album in Photo Shuffle. Changes may take time to appear.</details>
+<details class="phone-help"><summary>Will my mix update automatically?</summary>Photo Shuffle cycles through your saved images. To add more later, save a new mix and update your selection. You can also put the images in a Photos album and choose that album in Photo Shuffle. Changes may take time to appear.</details>
 <details><summary>Does LockPay pay me for taps?</summary>No. This free preview has no advertising or payouts. LockPay cannot see your Lock Screen taps.</details>
 <details><summary>What stays on my device?</summary>Your theme choices stay in this browser. We don't request access to your photo library or collect your age. GitHub Pages hosts this demo and serves the artwork.</details>
 </section>
 </main>
-<footer><a href="#top" class="brand"><img width="29" height="29" src="mark.svg" alt="">LockPay</a><span>Free preview · 40 themes · 120 wallpapers</span></footer>
+<footer><a href="#top" class="brand"><img width="29" height="29" src="mark.svg" alt="">LockPay</a><span>Free preview · 40 themes · 120 iPhone · 40 MacBook</span></footer>
 <dialog><button class="close circle" aria-label="Close"><svg><use href="#plus"/></svg></button><div id="inside"></div></dialog>
 <div role="status" id="message"></div>
-<script src="themes.js?v=2"></script><script src="app.js?v=2"></script>
+<script src="themes.js?v=3"></script><script src="app.js?v=3"></script>
 </body></html>

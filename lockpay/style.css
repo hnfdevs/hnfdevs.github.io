@@ -34,3 +34,29 @@ html{scroll-padding-top:96px}
 .filters{margin:10px 0 8px -4px}
 .caption{font-size:13px;margin-bottom:14px}
 }
+.devices{display:inline-flex;align-items:center;padding:4px;background:#ffffff80;border-radius:24px;gap:4px}
+.devices button{font-size:14px;padding:9px 17px;gap:6px;border-radius:24px}
+.devices svg{width:17px;height:17px}
+.devices [aria-pressed=true]{background:white;color:#5931d9;box-shadow:0 2px 6px #2d256717}
+body:not(.mac) :is(.desktop-steps,.mac-help,#laptop,.scene),.mac :is(#phones,.phone-steps,.phone-help){display:none}
+.mac .display{align-content:center;gap:24px;padding:38px 5% 12px 0}
+#laptop{position:relative;width:100%;flex-direction:column;gap:0;filter:drop-shadow(0 20px 16px #3a225e47)}
+.lid{position:relative;display:block;width:86%;padding:1.55% 1.3% 1.9%;background:#0c0b10;box-shadow:0 0 0 2px #8b8991;border-radius:4% 4% 1% 1%/6% 6% 1% 1%}
+.lid img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:2% 2% 0 0}
+.notch{position:absolute;left:45%;top:2%;height:5%;width:10%;background:#0c0b10;border-radius:0 0 5px 5px}
+.base{position:relative;width:100%;aspect-ratio:38;background:linear-gradient(90deg,#807d84,#e6e6ec 2%,#9898a0 6%,#d4d3d9 46%,#9d9ba6 94%,#ecebeb 98%,#78757e);border-radius:3px 3px 5% 5%/8% 8% 88% 88%;box-shadow:inset 0 -4px 3px #29273770}
+.base:after{content:'';display:block;margin:auto;width:14%;height:41%;background:#8d8d96;border-radius:0 0 22px 22px}
+.scene{display:flex;align-items:center;justify-content:center;gap:18px;font-size:15px;color:#332346;font-weight:550}
+.scene button{width:39px;height:39px;border-radius:50%;background:#ffffffad}
+.scene span{min-width:130px;text-align:center}
+.previous{transform:rotate(180deg)}
+.mac .star.s1{top:4%;left:1%}.mac .star.s3{bottom:7%}
+.mac #gallery{grid-template-columns:repeat(3,1fr)}
+.mac .art span{aspect-ratio:1.6}
+.mac .mixrow img{width:80px;height:50px}
+dialog.wide{width:min(780px,94vw)}
+.wide .preview{margin:16px 0 0}
+.wide .preview img{width:100%;height:auto;max-height:50vh;object-fit:contain;border-radius:13px}
+.mac-help a{color:var(--violet);text-decoration:underline}
+@media(max-width:980px){.mac #gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:740px){.devices{margin:22px auto 4px}.mac .display{padding:10px 5%;gap:18px;aspect-ratio:auto}.mac .star{display:none}.mac .copy p{padding:0 7px}.scene{font-size:14px}.mac #gallery{grid-template-columns:1fr}.mac .art b{font-size:19px}footer span{max-width:50%;text-align:right}.mac .steps.desktop-steps{display:block}}
