@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LockPay — A fresh view with every tap</title>
+<meta name="description" content="Mix 20 original wallpaper themes for iPhone. Choose your art, save it to Photos and tap to shuffle.">
+<meta name="theme-color" content="#fcfbf8"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M2 8 12 3 22 8 12 13ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="spark" viewBox="0 0 56 56"><path fill="currentColor" stroke="none" d="M28 0C31 21 35 25 56 28Q31 31 28 56Q25 31 0 28Q25 25 28 0"/></symbol>
+</defs></svg>
+<header><a class="brand" href="#top"><img width="38" height="38" src="mark.svg" alt="">LockPay</a>
+<nav><a href="#themes">Themes</a><button class="guide">How it works</button></nav>
+<button id="mix"><svg><use href="#stack"/></svg>My mix <span id="total">3</span></button></header>
+<main id="top">
+<section class="hero">
+<div class="copy">
+<div class="eyebrow"><span></span> iPhone wallpapers</div>
+<h1>A fresh view<br>with every <em>tap.</em></h1>
+<p>Mix your favorite art styles. Tap your Lock Screen to shuffle between them.</p>
+<div class="actions"><button class="primary install"><svg><use href="#download"/></svg>Set up LockPay</button><button class="guide">How it works <svg><use href="#right"/></svg></button></div>
+<small id="summary" aria-live="polite"></small>
+</div>
+<div class="display">
+<svg class="star s1"><use href="#spark"/></svg><svg class="star s2"><use href="#spark"/></svg><svg class="star s3"><use href="#spark"/></svg>
+<div id="phones"></div>
+</div>
+</section>
+<section id="themes"><div class="row"><h2>Explore themes</h2><span id="count"></span></div>
+<div class="filters" aria-label="Filter themes"></div>
+<div id="gallery"></div>
+</section>
+<section id="instructions"><h2>How it works</h2>
+<div class="steps"><div><b>01</b><h3>Make your mix</h3>Tap + to add a theme. Each one comes with three original wallpapers. Tap the artwork to preview all three.</div>
+<div><b>02</b><h3>Save to Photos</h3>Tap Set up LockPay, then Save Images on iPhone. If you get a ZIP, open it in Files, select the images and use Share → Save Images.</div>
+<div><b>03</b><h3>Choose On Tap</h3>In Settings → Wallpaper → Add New Wallpaper, choose Photo Shuffle → Select Photos Manually. Pick the saved images, set the frequency to On Tap and tap Add.</div></div>
+<details><summary>Will my mix update automatically?</summary>Photo Shuffle cycles through your saved images. To add more later, save a new mix and update your selection. You can also put the images in a Photos album and choose that album in Photo Shuffle. Changes may take time to appear.</details>
+<details><summary>Does LockPay pay me for taps?</summary>No. This free preview has no advertising or payouts. LockPay cannot see your Lock Screen taps.</details>
+<details><summary>What stays on my device?</summary>Your theme choices stay in this browser. We don't request access to your photo library or collect your age. GitHub Pages hosts this demo and serves the artwork.</details>
+</section>
+</main>
+<footer><a href="#top" class="brand"><img width="29" height="29" src="mark.svg" alt="">LockPay</a><span>Free preview · 20 themes · 60 wallpapers</span></footer>
+<dialog><button class="close circle" aria-label="Close"><svg><use href="#plus"/></svg></button><div id="inside"></div></dialog>
+<div role="status" id="message"></div>
+<script src="themes.js"></script><script src="app.js"></script>
+</body></html>
