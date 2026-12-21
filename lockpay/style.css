@@ -60,3 +60,18 @@ dialog.wide{width:min(780px,94vw)}
 .mac-help a{color:var(--violet);text-decoration:underline}
 @media(max-width:980px){.mac #gallery{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:740px){.devices{margin:22px auto 4px}.mac .display{padding:10px 5%;gap:18px;aspect-ratio:auto}.mac .star{display:none}.mac .copy p{padding:0 7px}.scene{font-size:14px}.mac #gallery{grid-template-columns:1fr}.mac .art b{font-size:19px}footer span{max-width:50%;text-align:right}.mac .steps.desktop-steps{display:block}}
+dialog.wide{width:min(94vw,86dvh + 56px,1080px)}
+.wide .preview{display:block;overflow:auto;aspect-ratio:16/10;background:#ece9f2;border-radius:14px;overscroll-behavior:contain}
+.inspect{display:block;width:100%;cursor:zoom-in;aspect-ratio:16/10}
+.actual .inspect{cursor:zoom-out}
+.wide .preview img{display:block;width:100%;max-height:none;border-radius:0}
+.tools{display:flex;align-items:center;justify-content:center;margin-top:12px;gap:16px}
+.zoom,.add-shown{font-size:14px;font-weight:600;color:var(--violet);min-height:40px}
+.zoom{min-width:110px}
+.add-shown{margin-top:6px}
+progress{width:100%;accent-color:var(--violet);display:block}
+.savebar{display:flex;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.savebar .primary,.savebar .change{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;border-radius:40px;min-height:46px;width:auto;margin:0;padding:10px 22px}
+.savebar .change{border:1px solid #ddd8ea;min-width:154px}
+.savebar .change[aria-pressed=true]{color:var(--violet);background:#f0edff;border-color:transparent}
+@media(max-width:500px){.savebar{gap:7px}.savebar .primary,.savebar .change{width:100%}}

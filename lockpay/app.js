@@ -4,8 +4,9 @@ const deviceParam=new URLSearchParams(location.search).get('device')
 let mac=deviceParam==='mac'||(deviceParam!=='iphone'&&/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints<2)
 const deviceName=()=>mac?'MacBook':'iPhone'
 const action=()=>mac?'Download Mac mix':'Set up LockPay'
-const path=(i,v=1,folder='thumb')=>mac?folder+'/mac-'+String(i+1).padStart(2,'0')+'.jpg':folder+'/'+String(i+1).padStart(2,'0')+'-'+v+'.jpg'
-let mix=new Set([0,1,20]), category='All', format='All styles', toastTimer, prepared, version=0
+const path=(i,v=1,folder='thumb')=>mac?folder+'/mac-'+String(i+1).padStart(2,'0')+'.jpg?v=4':folder+'/'+String(i+1).padStart(2,'0')+'-'+v+'.jpg'
+let shown=[]
+let mix=new Set([0,1,20]), category='All', format='All styles', toastTimer, version=0
 try{let a=JSON.parse(localStorage.lockpayMix||'null');if(Array.isArray(a)&&a.every(i=>Number.isInteger(i)&&themes[i]))mix=new Set(a)}catch{}
 const title=n=>n+' theme'+(n===1?'':'s')+' · '+(mac?n:n*3)+' wallpaper'+(mac&&n===1?'':'s')
 function notify(s){$('#message').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#message').textContent='',2000)}
@@ -17,10 +18,13 @@ function openPanel(html){
 $('.close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog){let b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}}
 function sync(){
-  version++;prepared=null
+  version++
   try{localStorage.lockpayMix=JSON.stringify([...mix])}catch{}
   $('#total').textContent=mix.size
-  $('#summary').textContent=mix.size?title(mix.size)+' · Free preview':'Choose a theme below to get started'
+  $('#summary').textContent=mix.size?mac?mix.size+' wallpaper'+(mix.size===1?'':'s')+' · 3840 × 2400 · Free':title(mix.size)+' · Free preview':'Choose a theme below to get started'
+  const missing=shown.filter(i=>!mix.has(i)).length
+  $('.add-shown').disabled=!missing
+  $('.add-shown').textContent=missing?'＋ Add all shown to mix':'✓ All shown in mix'
   $('.install').disabled=!mix.size
   document.querySelectorAll('[data-add]').forEach(b=>{
     const i=Number(b.dataset.add),selected=mix.has(i)
@@ -36,6 +40,8 @@ function gallery(){
     .filter(i=>(category==='All'||themes[i].category===category)
       &&(format==='All styles'||!!themes[i].photo===(format==='Photorealistic')))
     .sort((a,b)=>Number(!!themes[b].photo)-Number(!!themes[a].photo))
+  shown=ids
+  $('.add-shown').onclick=()=>{for(const i of shown)mix.add(i);sync();notify(mix.size+' in my mix')}
   $('#fiction').hidden=format==='Illustrated'
   $('#count').textContent=title(ids.length)
   $('#gallery').innerHTML=ids.map(i=>'<article class="tile"><button class="art" data-view="'+i+'"><span><img loading="lazy" alt="" src="'+path(i)+'"></span><b>'+themes[i].name+'</b><small>'+themes[i].style+'</small></button><button class="circle" data-add="'+i+'"></button></article>').join('')
@@ -61,14 +67,50 @@ for(const s of ['All','Nature','Bold','Abstract','Leisure','Space']){
 }
 function preview(i,v){
  if(mac){
-  openPanel('<h2>'+themes[i].name+'</h2><small>MacBook · '+themes[i].style+(themes[i].photo?' · AI scene':'')+'</small><div class="preview"><img alt="'+themes[i].name+' desktop wallpaper" src="'+path(i,1,'art')+'"></div><button class="primary change">'+(mix.has(i)?'Remove from my mix':'Add theme to my mix')+'</button><a class="text" download="'+themes[i].name+'-Mac.jpg" href="'+path(i,1,'art')+'">Save desktop wallpaper</a>')
-  $('.change').onclick=()=>{toggle(i);dialog.close();notify(mix.size+' in my mix')}
+  const src=path(i,1,'art'), name=themes[i].name
+  openPanel(`<h2 aria-live="polite">${name}</h2><small>${themes[i].style} · 3840 × 2400 · AI upscaled</small>
+    <div class="preview"><button class="inspect" aria-label="Zoom in"><img alt="${name} desktop wallpaper" src="${src}"></button></div>
+    <div class="tools"><button class="circle prev" aria-label="Previous theme">${icon('right')}</button>
+    <button class="zoom" aria-pressed="false">Actual pixels</button>
+    <button class="circle next" aria-label="Next theme">${icon('right')}</button></div>
+    <div class="savebar"><a class="primary" download="${name}-Mac.jpg" href="${src}">${icon('download')} Save wallpaper</a>
+    <button class="change" aria-pressed="${mix.has(i)}"></button></div>`)
+  const frame=$('.preview'), photo=$('.inspect'), zoom=$('.zoom')
+  zoom.onclick=photo.onclick=e=>{
+    const rect=photo.getBoundingClientRect(), point=e.currentTarget===photo&&e.detail
+    const x=point?(e.clientX-rect.left)/rect.width:.5,y=point?(e.clientY-rect.top)/rect.height:.5
+    const actual=frame.classList.toggle('actual')
+    photo.style.width=actual?3840/window.devicePixelRatio+'px':'100%'
+    frame.scrollTo(photo.offsetWidth*x-frame.clientWidth/2,photo.offsetHeight*y-frame.clientHeight/2)
+    photo.setAttribute('aria-label',actual?'Zoom out':'Zoom in')
+    zoom.textContent=actual?'Fit image':'Actual pixels'
+    zoom.setAttribute('aria-pressed',String(actual))
+  }
+  for(const [selector,step] of [['.prev',-1],['.next',1]]){
+    $(selector).disabled=shown.length<2
+    $(selector).onclick=()=>{
+      preview(shown[(shown.indexOf(i)+step+shown.length)%shown.length],1)
+      $(selector).focus({preventScroll:true})
+    }
+  }
+  const change=$('.change')
+  function refresh(){
+    change.setAttribute('aria-pressed',String(mix.has(i)))
+    change.innerHTML=mix.has(i)?icon('check')+' In my mix':icon('plus')+' Add to mix'
+    change.setAttribute('aria-label',mix.has(i)?'Remove from my mix':'Add to my mix')
+  }
+  refresh()
+  change.onclick=()=>{toggle(i);refresh()}
   return
  }
  openPanel('<h2>'+themes[i].name+'</h2><small>'+themes[i].style+(themes[i].photo?' · AI scene':'')+' · '+v+' of 3</small><div class="preview"><button aria-label="Previous" class="circle prev">'+icon('right')+'</button><img alt="'+themes[i].name+' wallpaper '+v+'" src="'+path(i,v)+'"><button aria-label="Next" class="circle next">'+icon('right')+'</button></div><button class="primary change">'+(mix.has(i)?'Remove from my mix':'Add theme to my mix')+'</button><a class="text" download="'+themes[i].name+'-'+v+'.jpg" href="'+path(i,v,'art')+'">Save this wallpaper</a>')
  $('.next').onclick=()=>preview(i,v%3+1);$('.prev').onclick=()=>preview(i,(v+1)%3+1)
  $('.change').onclick=()=>{toggle(i);dialog.close();notify(mix.size+' in my mix')}
 }
+dialog.addEventListener('keydown',e=>{
+ if(!$('.preview')||$('.actual')||e.metaKey||e.altKey||e.ctrlKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();$(e.key==='ArrowLeft'?'.prev':'.next').click()}
+})
 function showMix(){
  openPanel('<h2>My mix</h2><small>'+deviceName()+' · '+title(mix.size)+'</small><div class="mixlist">'+[...mix].map(i=>'<div class="mixrow"><img src="'+path(i)+'" alt=""><b>'+themes[i].name+'</b><button class="circle" aria-label="Remove '+themes[i].name+'" data-remove="'+i+'">'+icon('plus')+'</button></div>').join('')+'</div><button class="primary get" '+(mix.size?'':'disabled')+'>'+icon('download')+action()+'</button><button class="text browse">Browse themes</button><button class="text clear">'+(mix.size?'Clear mix':'Restore starter mix')+'</button>')
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{toggle(+b.dataset.remove);showMix()})
@@ -90,7 +132,7 @@ const scenes=[20,0,25,29,1,36,27,33,21,9]
 function showScene(step){
  sceneIndex=(sceneIndex+step+scenes.length)%scenes.length
  const i=scenes[sceneIndex]
- $('#laptop img').src=path(i,1,'art')
+ $('#laptop img').src=path(i)
  $('#laptop img').alt=themes[i].name
  $('.scene span').textContent=themes[i].name
 }
@@ -108,7 +150,7 @@ function renderDevice(){
    }
  }
  $('h1').innerHTML=mac?'A fresh view<br>for your <em>Mac.</em>':heroHeading
- $('.copy p').textContent=mac?'Choose widescreen artwork for your desktop and let macOS rotate your favorites.':heroText
+ $('.copy p').textContent=mac?'Choose your favorite scenes in Retina resolution and let macOS rotate them on your desktop.':heroText
  $('.install').innerHTML=icon('download')+action()
  if(mac)showScene(0)
  gallery()
@@ -129,25 +171,33 @@ function archive(entries){
  }
  return new Blob([...local,...directory,header(22,[0,0x06054b50],[8,entries.length,2],[10,entries.length,2],[12,dirSize],[16,cursor])],{type:'application/zip'})
 }
-async function loadArt(){
+async function loadArt(signal){
  const entries=[...mix].flatMap(i=>(mac?[1]:[1,2,3]).map(v=>({name:themes[i].name.replaceAll(' ','-')+(mac?'-Mac':'-'+v)+'.jpg',url:path(i,v,'art')})))
- let next=0
+ let next=0,complete=0
  await Promise.all(Array.from({length:4},async()=>{while(next<entries.length){
-  const e=entries[next++],response=await fetch(e.url)
+  const e=entries[next++],response=await fetch(e.url,{signal})
   if(!response.ok)throw Error('image')
   e.bytes=new Uint8Array(await response.arrayBuffer())
   if(e.bytes[0]!==255||e.bytes[1]!==216)throw Error('jpeg')
+  if(signal.aborted)throw signal.reason
+  const meter=$('progress')
+  if(meter){meter.value=++complete;$('#progress').textContent=complete+' of '+entries.length+' ready'}
  }}))
  return entries
 }
-function getPack(){if(!prepared)prepared=loadArt();return prepared}
+let pending
+dialog.addEventListener('close',()=>{
+ if(dialog.open)return
+ if(pending){pending.abort();pending=null;version++}
+ inside.replaceChildren()
+})
 function download(entries){
  const a=document.createElement('a');a.download=(mac?'LockPay-Mac-':'LockPay-')+entries.length+'-wallpapers.zip';a.href=URL.createObjectURL(archive(entries));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 function nextSteps(entries,zip){
  if(mac){
   const finish=entries.length===1?'Select the image with <b>Choose File</b>, or Control-click it in Finder and select Set Desktop Picture.':'Use <b>Choose Folder</b> under Your Photos, select this folder and choose how often to shuffle.'
-  openPanel('<h2>Finish on your Mac</h2><small>'+title(entries.length)+' · 16∶10</small><ol><li>Double-click the ZIP in Downloads if it hasn’t already opened.</li><li>Move your wallpapers to <b>Pictures</b>.</li><li>Open <b>System Settings → Wallpaper</b>. '+finish+'</li></ol><button class="primary done">Done</button><button class="text zip">Download ZIP again</button>')
+  openPanel('<h2>Finish on your Mac</h2><small>'+title(entries.length)+' · 3840 × 2400</small><ol><li>Double-click the ZIP in Downloads if it hasn’t already opened.</li><li>Move your wallpapers to <b>Pictures</b>.</li><li>Open <b>System Settings → Wallpaper</b>. '+finish+'</li></ol><button class="primary done">Done</button><button class="text zip">Download ZIP again</button>')
   $('.done').onclick=()=>dialog.close();$('.zip').onclick=()=>download(entries)
   return
  }
@@ -157,9 +207,13 @@ function nextSteps(entries,zip){
 async function install(){
  if(!mix.size)return
  const id=version
- openPanel('<h2>Preparing your mix…</h2><p>'+title(mix.size)+'</p>')
+ const controller=pending=new AbortController()
+ openPanel('<h2>Preparing your mix…</h2><p id="progress">Loading wallpapers…</p><progress aria-label="Wallpapers ready" max="'+mix.size*(mac?1:3)+'" value="0"></progress><button class="text cancel">Cancel</button>')
+ $('.cancel').onclick=()=>dialog.close()
  try{
-  const entries=await getPack()
+  const entries=await loadArt(controller.signal)
+  if(controller!==pending)return
+  pending=null
   if(!dialog.open||id!==version)return
   if(!mac&&navigator.share&&navigator.canShare&&/iPhone|iPad|iPod/.test(navigator.userAgent)){
    const files=entries.map(e=>new File([e.bytes],e.name,{type:'image/jpeg'}))
@@ -171,6 +225,6 @@ async function install(){
    }
   }
   download(entries);nextSteps(entries,true)
- }catch(e){prepared=null;openPanel('<h2>Couldn’t load your mix</h2><p>Check your connection and open the hosted LockPay site in Safari.</p><button class="primary retry">Try again</button>');$('.retry').onclick=install}
+ }catch(e){if(controller.signal.aborted||!dialog.open)return;controller.abort();pending=null;openPanel('<h2>Couldn’t load your mix</h2><p>Check your connection and try downloading again.</p><button class="primary retry">Try again</button>');$('.retry').onclick=install}
 }
 $('.install').onclick=install

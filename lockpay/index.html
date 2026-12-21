@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LockPay — A fresh view with every tap</title>
-<meta name="description" content="Mix 40 original wallpaper themes for iPhone and MacBook. Choose your art, save it to Photos and tap to shuffle.">
-<meta name="theme-color" content="#fcfbf8"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=3">
+<meta name="description" content="Mix 40 original wallpaper themes for iPhone and MacBook. Tap to shuffle on iPhone or rotate 3840 × 2400 wallpapers on your Mac.">
+<meta name="theme-color" content="#fcfbf8"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=4">
 </head><body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
@@ -38,11 +38,12 @@
 <section id="themes"><div class="row"><h2>Explore themes</h2><span id="count" aria-live="polite"></span></div>
 <div class="formats" role="group" aria-label="Art style"></div>
 <div class="filters" aria-label="Filter themes"></div>
-<p class="caption" id="fiction">Photorealistic wallpapers depict fictional scenes created with AI.</p>
+<button class="add-shown mac-help"></button><p class="caption" id="fiction">Photorealistic wallpapers depict fictional scenes created with AI.</p>
 <div id="gallery"></div>
 </section>
 <section id="instructions"><h2>How it works</h2>
-<div class="desktop-steps steps"><div><b>01</b><h3>Choose your scenes</h3>Use + to add themes to your mix. Each theme has one wide desktop wallpaper. Choose two or more for rotation.</div><div><b>02</b><h3>Save the folder</h3>Download your Mac mix. Double-click the ZIP in Finder, then move the extracted folder to Pictures so it stays available.</div><div><b>03</b><h3>Set up rotation</h3>Open System Settings → Wallpaper. Under Your Photos, use Choose Folder to select the extracted folder. Choose the shuffle option and set your interval.</div></div>
+<div class="desktop-steps steps"><div><b>01</b><h3>Choose your scenes</h3>Use + to add themes to your mix. Each theme includes a 3840 × 2400 desktop wallpaper. Choose two or more for rotation.</div><div><b>02</b><h3>Save the folder</h3>Download your Mac mix. Double-click the ZIP in Finder, then move the extracted folder to Pictures so it stays available.</div><div><b>03</b><h3>Set up rotation</h3>Open System Settings → Wallpaper. Under Your Photos, use Choose Folder to select the extracted folder. Choose the shuffle option and set your interval.</div></div>
+<details class="mac-help"><summary>What resolution will I get?</summary>Every Mac download is a 3840 × 2400 JPEG in 16∶10 format. We used AI super-resolution to enlarge the original 1586 × 992 artwork. Open a theme and choose Actual pixels to inspect the detail before saving. Your display may crop the edges slightly.</details>
 <details class="mac-help"><summary>Can I change the mix later?</summary>Yes. Download the new mix and select its folder in Wallpaper settings. macOS handles timed rotation. This site doesn’t change your settings or monitor your desktop. <a href="https://support.apple.com/guide/mac-help/mchlp3013/mac" target="_blank" rel="noopener">Apple’s wallpaper guide ↗</a></details>
 <div class="steps phone-steps"><div><b>01</b><h3>Make your mix</h3>Tap + to add a theme. Each one comes with three original wallpapers. Tap the artwork to preview all three.</div>
 <div><b>02</b><h3>Save to Photos</h3>Tap Set up LockPay, then Save Images on iPhone. If you get a ZIP, open it in Files, select the images and use Share → Save Images.</div>
@@ -55,5 +56,5 @@
 <footer><a href="#top" class="brand"><img width="29" height="29" src="mark.svg" alt="">LockPay</a><span>Free preview · 40 themes · 120 iPhone · 40 MacBook</span></footer>
 <dialog><button class="close circle" aria-label="Close"><svg><use href="#plus"/></svg></button><div id="inside"></div></dialog>
 <div role="status" id="message"></div>
-<script src="themes.js?v=3"></script><script src="app.js?v=3"></script>
+<script src="themes.js?v=4"></script><script src="app.js?v=4"></script>
 </body></html>
