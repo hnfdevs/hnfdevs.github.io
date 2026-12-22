@@ -1,0 +1,32 @@
+:root{--ink:#080e21;--paper:#eef6ff;--mint:#70f6c2;--fire:#b591ff;color:var(--paper);background:var(--ink);font:18px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+header,footer,main{width:min(90%,1100px);margin:auto}
+header,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
+header,footer{padding:1.25rem 0;font-size:.88rem;font-weight:700}
+footer{border-top:2px solid #454963;flex-wrap:wrap}
+a{color:var(--mint);text-underline-offset:.24em}
+a:hover{color:white}
+.brand{font:bold italic 1.25rem Arial,sans-serif;letter-spacing:-.05em;color:var(--paper);text-decoration:none;gap:.6rem}
+.brand img{width:42px;border-radius:10px}
+.hero{display:grid;grid-template-columns:57% 43%;align-items:center;padding:4rem 0}
+h1{font:1000 italic clamp(3rem,8vw,6rem)/.93 'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.067em;margin:.35em 0}
+h1 span{color:var(--fire);display:block}
+p{max-width:45ch}
+small{font:bold .85rem monospace;letter-spacing:.12em;color:var(--mint);text-transform:uppercase}
+.play{display:inline-block;padding:1rem 1.6rem;background:var(--mint);color:var(--ink);box-shadow:5px 5px 0 #32ac90;font:bold 1rem monospace;text-decoration:none;margin:1rem 0}
+.play:hover{background:white;color:var(--ink)}
+figure{margin:0;position:relative;display:grid;place-items:center;isolation:isolate}
+figure:before{content:"";position:absolute;width:100%;aspect-ratio:1;background:linear-gradient(#63ffee,#b591ff 64%,#5324a3);border-radius:50%;z-index:-1;mask:linear-gradient(#000 55%,transparent 55%),repeating-linear-gradient(#000 0 5%,transparent 5% 6%)}
+figure img{width:min(65%,290px);border:7px solid #070c1b;border-radius:13% / 6%;box-shadow:0 0 0 3px #777992,8px 14px 0 #080a19;transform:rotate(5deg)}
+.strip{height:4px;background:linear-gradient(90deg,#66ffea,#818cff,#ee80f9,#66ffea)}
+body{background-image:radial-gradient(ellipse at 75% 35%,#27194d,transparent 58%)}
+article{margin:3rem auto 5rem;max-width:690px}
+article h1{font-size:clamp(2.3rem,7vw,4rem)}
+article p{max-width:none}
+h2{margin:2rem 0 .5rem;color:var(--fire);font-size:1.35rem}
+@media(max-width:720px){.hero{display:block;padding:2.5rem 0}.hero h1{font-size:14vw}figure{margin:2.5rem auto 1rem;max-width:410px}header,nav{gap:.75rem}.brand{font-size:1rem;gap:.4rem}.brand img{width:30px}header{font-size:.76rem}footer{font-size:.78rem}}
+
+.brand img.wordmark{width:clamp(95px,31vw,170px);height:auto;image-rendering:pixelated;border-radius:0}
+@media(max-width:460px){header,header nav{gap:.65rem}header .brand{gap:.35rem}header .brand img:first-child{width:28px;height:28px}}
+@media(max-width:365px){header .brand img:first-child{display:none}}
