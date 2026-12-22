@@ -201,7 +201,7 @@ function nextSteps(entries,zip){
   $('.done').onclick=()=>dialog.close();$('.zip').onclick=()=>download(entries)
   return
  }
- openPanel('<h2>Finish on iPhone</h2><small>'+title(entries.length/3)+'</small><ol><li>'+(zip?'Open the ZIP in Files on iPhone. Select the pictures in the extracted folder, tap Share and choose Save Images. On Mac, unzip and AirDrop the pictures to your phone.':'Choose Save Images in the share sheet to add your mix to Photos.')+'</li><li>Go to <b>Settings → Wallpaper → Add New Wallpaper → Photo Shuffle</b>.</li><li>Choose <b>Select Photos Manually</b> and pick the new images. For a large mix, add them to an album in Photos and choose that album instead.</li><li>Set the frequency to <b>On Tap</b>, then tap Add.</li></ol><button class="primary done">Done</button><button class="text zip">Download ZIP</button>')
+ openPanel('<h2>Finish on iPhone</h2><small>'+title(entries.length/3)+'</small><ol><li>'+(zip?'Open the ZIP in Files on iPhone. Select the pictures in the extracted folder, tap Share and choose Save Images. On Mac, unzip and AirDrop the pictures to your phone.':'Choose Save Images in the share sheet to add your mix to Photos.')+'</li><li>In Photos, add these pictures to the <b>LockPay</b> album. If it’s already driving On Tap, you’re done. New additions may take time to appear.</li><li>For a new setup, open <b>Settings → Wallpaper → Add New Wallpaper → Photo Shuffle</b>.</li><li>Choose <b>Album → LockPay</b>, set <b>On Tap</b> and tap Use Album.</li></ol><button class="primary done">Done</button><button class="text zip">Download ZIP</button>')
  $('.done').onclick=()=>dialog.close();$('.zip').onclick=()=>download(entries)
 }
 async function install(){

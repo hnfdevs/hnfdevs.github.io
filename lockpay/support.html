@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LockPay support · Daily delivery and Photo Shuffle</title>
+<meta name="description" content="Set up the LockPay album, add new art to Photo Shuffle and measure the delay until a new wallpaper appears on tap.">
+<link rel="stylesheet" href="guide.css?v=1"><link rel="icon" href="mark.svg">
+</head><body>
+<header><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">LockPay</a><nav><a href="./#themes">Gallery</a><a aria-current="page" href="support.html">Help</a><a href="privacy.html">Privacy</a></nav></header>
+<main>
+<section class="intro"><div><span class="overline">iPhone guide</span><h1>One album.<br>New art on tap.</h1>
+<p>Keep your favorite Lock Screen. Add art to the same Photos album and let Photo Shuffle choose what appears next.</p>
+<nav class="toc"><a href="#setup">Get started</a><a href="#delivery">Daily delivery</a><a href="#timing">Time a card</a><a href="#contact">Contact</a></nav></div>
+<div class="cards" aria-hidden="true"><img src="thumb/01-1.jpg" alt=""><img src="thumb/21-1.jpg" alt=""><img src="signal-01.jpg" alt=""></div></section>
+<article class="guide">
+<section id="setup"><h2>Keep the album you have</h2>
+<p class="tip"><strong>Already using the LockPay album with On Tap?</strong> Leave your wallpaper settings alone. If you have the iPhone build, open Delivery and connect the existing album.</p>
+<p>The <a href="./?device=iphone">web gallery</a> lets you download a mix manually. Daily delivery, Studio and the timer are features of the iPhone app, currently in local testing. No App Store download is available yet.</p>
+<h3>Setting up for the first time</h3>
+<ol><li>Save a few wallpapers to Photos and add them to an album called <b>LockPay</b>. The iPhone app can also create this album after you approve.</li>
+<li>Open <b>Settings → Wallpaper → Add New Wallpaper → Photo Shuffle</b>. Choose Album and select LockPay.</li>
+<li>Choose <b>On Tap</b> and tap Use Album. Save your Lock Screen. Wake the phone and tap empty space to try it.</li></ol>
+<p><a href="https://support.apple.com/en-us/102638">Apple’s Photo Shuffle instructions ↗</a></p></section>
+<section id="delivery"><h2>Daily delivery</h2>
+<p>In the iPhone app, go to <b>Delivery → Connect LockPay album</b>. Full Photos access is needed to find the album and add to it. Check the album count before continuing. You can also browse and share artwork without granting access.</p>
+<ol><li>Tap hearts in Gallery to pick favorite themes, or leave the selection on All themes.</li>
+<li>Turn on <b>Daily delivery</b> and choose a start hour. The app asks iOS for background time and checks on opening if today’s image is still due.</li>
+<li>For a specific time, use Shortcuts → Automation → Time of Day. Choose Run Immediately and add the LockPay action <b>Deliver today’s wallpaper</b>. Run it once unlocked to handle any permission prompts.</li></ol>
+<p>Background timing is up to iOS. The Shortcut can run earlier than the start hour. Both routes share a limit of one automatic addition per local calendar day. Manual additions are extra. The app never removes your pictures.</p></section>
+<section id="timing"><h2>How long until it appears?</h2>
+<p>First confirm that the album’s current photos cycle when you tap. Open <b>Timing</b> in the iPhone app. Choose a numbered card that has never been in this album, then tap <b>Add card &amp; start timer</b>.</p>
+<ol><li>The timer starts when Photos confirms the save. Daily additions pause until you finish or stop the trial.</li>
+<li>Try ten taps now, then repeat at 5, 15, 30 and 60 minutes. Log each unsuccessful session with <b>Checked, still waiting</b>. Keep the same album, wallpaper and frequency throughout.</li>
+<li>As soon as you see the number, use the <b>Record first sighting</b> Shortcut or tap <b>I saw it just now</b> in the app. If you checked the clock, you can enter the time instead.</li>
+<li>Repeat with a different number. Your median and CSV export are in Trial history. Remove old cards manually in Photos after testing if you wish.</li></ol>
+<p class="tip"><strong>What the timer means</strong><br>It measures time until you report seeing the image. Shuffle order, time between checks and the time it takes to log the result all contribute. A missed check doesn’t tell us when iOS refreshed the album.</p></section>
+<section><h2>Troubleshooting</h2>
+<details><summary>I can see the image in Photos but it hasn’t appeared yet</summary><p>Check that your Lock Screen uses the album and On Tap. A manually selected group of photos won’t include later additions. If you’re running a trial, avoid changing anything until you finish. Check again later today or tomorrow. There’s no guaranteed refresh time.</p></details>
+<details><summary>LockPay can’t find my album</summary><p>Check that Photos contains one regular album named LockPay. Avoid duplicate names and shared albums. Check Full Access in Settings → Apps → LockPay → Photos. If you renamed the album, restore its name and reconnect.</p></details>
+<details><summary>Delivery didn’t run while my phone was locked</summary><p>Check the delivery history, internet connection and Background App Refresh. Low Power Mode can delay background work. Open LockPay, check for an unfinished timing trial and try the Shortcut once while unlocked.</p></details>
+<details><summary>How do I stop deliveries?</summary><p>Turn off Daily delivery and disable any personal Shortcut you created. Disconnect from the album options in Delivery. Your existing photos stay in place.</p></details>
+<details><summary>Does LockPay pay me or put ads on my wallpaper?</summary><p>No. There are no cash payouts and no advertising on the Lock Screen. The development build lets adult testers try an optional Google test ad in Studio for 24 hours of in-app comparison. Test ads generate no revenue.</p></details>
+<details><summary>How do I use the Mac version?</summary><p>Open the <a href="./?device=mac">Mac gallery</a>, download a mix and unzip it into Pictures. Select that folder in System Settings → Wallpaper and choose a shuffle interval. Daily delivery and On Tap timing are iPhone features.</p></details>
+</section>
+<section id="contact"><h2>Need help?</h2><p>Email <a href="mailto:hnfdevs@gmail.com?subject=LockPay%20support">hnfdevs@gmail.com</a>. Include the iOS version and the step you reached. For an ad report, include the time and response ID if available. No photo library, passwords or private screenshots are needed.</p><a class="cta" href="./?device=iphone">Browse iPhone themes</a></section>
+</article></main>
+<footer><span>LockPay · Support</span><nav><a href="./">Gallery</a><a href="privacy.html">Privacy</a></nav></footer>
+</body></html>

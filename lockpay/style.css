@@ -75,3 +75,9 @@ progress{width:100%;accent-color:var(--violet);display:block}
 .savebar .change{border:1px solid #ddd8ea;min-width:154px}
 .savebar .change[aria-pressed=true]{color:var(--violet);background:#f0edff;border-color:transparent}
 @media(max-width:500px){.savebar{gap:7px}.savebar .primary,.savebar .change{width:100%}}
+
+footer{flex-wrap:wrap;gap:14px;height:auto;min-height:110px;padding-block:24px}
+.legal{display:flex;gap:20px;font-size:15px}
+.legal a,.phone-help a{color:var(--violet);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:740px){footer{height:auto;justify-content:center;text-align:center;flex-direction:column}.legal a{min-height:40px;display:grid;place-items:center}}
+@media(max-width:740px){footer span{max-width:100%;text-align:center}}
