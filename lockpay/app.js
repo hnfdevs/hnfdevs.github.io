@@ -6,9 +6,13 @@ const deviceName=()=>mac?'MacBook':'iPhone'
 const action=()=>mac?'Download Mac mix':'Set up LockPay'
 const path=(i,v=1,folder='thumb')=>mac?folder+'/mac-'+String(i+1).padStart(2,'0')+'.jpg?v=4':folder+'/'+String(i+1).padStart(2,'0')+'-'+v+'.jpg'
 let shown=[]
-let mix=new Set([0,1,20]), category='All', format='All styles', toastTimer, version=0
+const phoneMix=new Set(), desktopMix=new Set()
+let mix=new Set([0,1,20]), category=(!mac&&new URLSearchParams(location.search).get('theme')==='golf')?'Golf':'All', format='All styles', toastTimer, version=0
 try{let a=JSON.parse(localStorage.lockpayMix||'null');if(Array.isArray(a)&&a.every(i=>Number.isInteger(i)&&themes[i]))mix=new Set(a)}catch{}
-const title=n=>n+' theme'+(n===1?'':'s')+' · '+(mac?n:n*3)+' wallpaper'+(mac&&n===1?'':'s')
+for(const i of mix){phoneMix.add(i);if(i<40)desktopMix.add(i)}
+try{const saved=JSON.parse(localStorage.lockpayDesktop||'null'); if(Array.isArray(saved)&&saved.every(i=>Number.isInteger(i)&&i>=0&&i<40)){desktopMix.clear();for(const i of saved)desktopMix.add(i)}}catch{}
+mix=mac?desktopMix:phoneMix
+const title=n=>n+' set'+(n===1?'':'s')+' · '+(mac?n:n*3)+' wallpaper'+(mac&&n===1?'':'s')
 function notify(s){$('#message').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#message').textContent='',2000)}
 function openPanel(html){
   inside.innerHTML=html
@@ -19,7 +23,7 @@ $('.close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog){let b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}}
 function sync(){
   version++
-  try{localStorage.lockpayMix=JSON.stringify([...mix])}catch{}
+  try{localStorage[mac?'lockpayDesktop':'lockpayMix']=JSON.stringify([...mix])}catch{}
   $('#total').textContent=mix.size
   $('#summary').textContent=mix.size?mac?mix.size+' wallpaper'+(mix.size===1?'':'s')+' · 3840 × 2400 · Free':title(mix.size)+' · Free preview':'Choose a theme below to get started'
   const missing=shown.filter(i=>!mix.has(i)).length
@@ -37,19 +41,29 @@ function sync(){
 function toggle(i){if(mix.has(i))mix.delete(i);else mix.add(i);sync()}
 function gallery(){
   const ids=themes.map((t,i)=>i)
-    .filter(i=>(category==='All'||themes[i].category===category)
-      &&(format==='All styles'||!!themes[i].photo===(format==='Photorealistic')))
-    .sort((a,b)=>Number(!!themes[b].photo)-Number(!!themes[a].photo))
+    .filter(i=>(!mac||i<40)&&(category==='All'||themes[i].category===category)
+      &&(format==='New'?!mac&&i>=40:format==='All styles'||!!themes[i].photo===(format==='Photorealistic')))
+    .sort((a,b)=>Number(b>=80)-Number(a>=80)||Number(b>=40)-Number(a>=40)||Number(!!themes[b].photo)-Number(!!themes[a].photo))
   shown=ids
   $('.add-shown').onclick=()=>{for(const i of shown)mix.add(i);sync();notify(mix.size+' in my mix')}
   $('#fiction').hidden=format==='Illustrated'
   $('#count').textContent=title(ids.length)
+  const extended=!mac&&category!=='All'
+  $('#sectionTitle').textContent=category==='All'?'Explore themes':category
+  $('.add-shown').hidden=mac?false:!extended||!ids.length
+  $('#themeInfo').textContent=extended?(category==='Golf'?'Explore fictional courses, from cliffside greens to alpine fairways. ':'')+'Choose a picture to save it. Use + to add all three in a set.':''
+  $('#themeInfo').hidden=!extended
+  if(!ids.length){$('#gallery').innerHTML='<p class="empty">No sets match these filters. Try All styles.</p>';sync();return}
   $('#gallery').innerHTML=ids.map(i=>'<article class="tile"><button class="art" data-view="'+i+'"><span><img loading="lazy" alt="" src="'+path(i)+'"></span><b>'+themes[i].name+'</b><small>'+themes[i].style+'</small></button><button class="circle" data-add="'+i+'"></button></article>').join('')
+  if(extended){
+    $('#gallery').innerHTML=ids.map(i=>'<article class="tile series"><div class="trio">'+[1,2,3].map(v=>'<button class="art" data-view="'+i+'" data-edition="'+v+'" aria-label="Preview '+themes[i].name+' '+v+'"><span><img loading="lazy" alt="" src="'+path(i,v)+'"></span></button>').join('')+'</div><b>'+themes[i].name+'</b><small>'+themes[i].style+'</small><button class="circle" data-add="'+i+'"></button></article>').join('')
+  }
+  $('#gallery').classList.toggle('expanded',extended)
   document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{toggle(+b.dataset.add);notify(mix.size+' in my mix')})
-  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>preview(+b.dataset.view,1))
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>preview(+b.dataset.view,Number(b.dataset.edition||1)))
   sync()
 }
-for(const name of ['All styles','Photorealistic','Illustrated']){
+for(const name of ['All styles','New','Photorealistic','Illustrated']){
  const b=document.createElement('button')
  b.textContent=name
  b.setAttribute('aria-pressed',String(name===format))
@@ -60,9 +74,11 @@ for(const name of ['All styles','Photorealistic','Illustrated']){
  }
  $('.formats').append(b)
 }
-for(const s of ['All','Nature','Bold','Abstract','Leisure','Space']){
+for(const s of ['All','Golf',...new Set(themes.map(t=>t.category).filter(x=>x!=='Golf')).values()]){
  const b=document.createElement('button');b.textContent=s;b.classList.toggle('active',s===category);b.setAttribute('aria-pressed',String(s===category))
- b.onclick=()=>{category=s;for(const btn of $('.filters').children){btn.classList.toggle('active',b===btn);btn.setAttribute('aria-pressed',String(b===btn))}gallery()}
+ b.onclick=()=>{category=s;
+ if(location.protocol.startsWith('http')){const u=new URL(location.href);if(s==='Golf')u.searchParams.set('theme','golf');else u.searchParams.delete('theme');history.replaceState(null,'',u)}
+ for(const btn of $('.filters').children){btn.classList.toggle('active',b===btn);btn.setAttribute('aria-pressed',String(b===btn))}gallery()}
  $('.filters').append(b)
 }
 function preview(i,v){
@@ -103,8 +119,13 @@ function preview(i,v){
   change.onclick=()=>{toggle(i);refresh()}
   return
  }
- openPanel('<h2>'+themes[i].name+'</h2><small>'+themes[i].style+(themes[i].photo?' · AI scene':'')+' · '+v+' of 3</small><div class="preview"><button aria-label="Previous" class="circle prev">'+icon('right')+'</button><img alt="'+themes[i].name+' wallpaper '+v+'" src="'+path(i,v)+'"><button aria-label="Next" class="circle next">'+icon('right')+'</button></div><button class="primary change">'+(mix.has(i)?'Remove from my mix':'Add theme to my mix')+'</button><a class="text" download="'+themes[i].name+'-'+v+'.jpg" href="'+path(i,v,'art')+'">Save this wallpaper</a>')
- $('.next').onclick=()=>preview(i,v%3+1);$('.prev').onclick=()=>preview(i,(v+1)%3+1)
+ openPanel('<h2>'+themes[i].name+'</h2><small>'+themes[i].style+(themes[i].photo?' · AI scene':'')+' · '+v+' of 3</small><div class="preview"><button aria-label="Previous" class="circle prev">'+icon('right')+'</button><img alt="'+themes[i].name+' wallpaper '+v+'" src="'+path(i,v)+'"><button aria-label="Next" class="circle next">'+icon('right')+'</button></div><button class="primary change">'+(mix.has(i)?'Remove from my mix':'Add set to my mix')+'</button><a class="text" download="'+themes[i].name+'-'+v+'.jpg" href="'+path(i,v,'art')+'">Save this wallpaper</a>')
+ const step=direction=>{
+   if(category==='All'||!shown.includes(i)){preview(i,1+((v-1+direction+3)%3));return}
+   const n=(shown.indexOf(i)*3+v-1+direction+shown.length*3)%(shown.length*3)
+   preview(shown[Math.floor(n/3)],n%3+1)
+ }
+ $('.next').onclick=()=>step(1);$('.prev').onclick=()=>step(-1)
  $('.change').onclick=()=>{toggle(i);dialog.close();notify(mix.size+' in my mix')}
 }
 dialog.addEventListener('keydown',e=>{
@@ -115,13 +136,14 @@ function showMix(){
  openPanel('<h2>My mix</h2><small>'+deviceName()+' · '+title(mix.size)+'</small><div class="mixlist">'+[...mix].map(i=>'<div class="mixrow"><img src="'+path(i)+'" alt=""><b>'+themes[i].name+'</b><button class="circle" aria-label="Remove '+themes[i].name+'" data-remove="'+i+'">'+icon('plus')+'</button></div>').join('')+'</div><button class="primary get" '+(mix.size?'':'disabled')+'>'+icon('download')+action()+'</button><button class="text browse">Browse themes</button><button class="text clear">'+(mix.size?'Clear mix':'Restore starter mix')+'</button>')
  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{toggle(+b.dataset.remove);showMix()})
  $('.browse').onclick=()=>{dialog.close();location.hash='themes'}
- $('.clear').onclick=()=>{mix=mix.size?new Set():new Set([0,1,20]);sync();showMix()}
+ $('.clear').onclick=()=>{if(mix.size)mix.clear();else for(const i of [0,1,20])mix.add(i);sync();showMix()}
  $('.get').onclick=install
+ savedThemesPanel()
 }
 $('#mix').onclick=showMix
 document.querySelectorAll('.guide').forEach(b=>b.onclick=()=>$('#instructions').scrollIntoView())
 const phonePath=(i,v=1)=>'thumb/'+String(i+1).padStart(2,'0')+'-'+v+'.jpg'
-const phones=[1,20,0]
+const phones=[43,80,47]
 $('#phones').innerHTML=phones.map(i=>'<button class="phone" aria-label="Shuffle '+themes[i].name+' preview"><span class="screen '+(i===0?'dark':'')+'"><img src="'+phonePath(i)+'" alt=""><span class="clock"><span></span><strong></strong></span></span></button>').join('')
 function tick(){const date=new Date();document.querySelectorAll('.clock').forEach(c=>{c.firstChild.textContent=date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});c.lastChild.textContent=(date.getHours()%12||12)+':'+String(date.getMinutes()).padStart(2,'0')})}
 tick();setInterval(tick,15000)
@@ -140,10 +162,15 @@ $('#laptop').onclick=$('.advance').onclick=()=>showScene(1)
 $('.previous').onclick=()=>showScene(-1)
 function renderDevice(){
  document.body.classList.toggle('mac',mac)
+ if(mac&&format==='New')format='All styles'
+ for(const b of $('.formats').children){b.hidden=mac&&b.textContent==='New';b.setAttribute('aria-pressed',String(b.textContent===format))}
+ if(mac&&!themes.slice(0,40).some(t=>t.category===category))category='All'
+ for(const b of $('.filters').children){b.hidden=mac&&b.textContent!=='All'&&!themes.slice(0,40).some(t=>t.category===b.textContent);b.classList.toggle('active',b.textContent===category);b.setAttribute('aria-pressed',String(b.textContent===category))}
  for(const b of document.querySelectorAll('[data-device]')){
    b.setAttribute('aria-pressed',String((b.dataset.device==='mac')===mac))
    b.onclick=()=>{
     mac=b.dataset.device==='mac'
+    mix=mac?desktopMix:phoneMix
     const url=new URL(location.href);url.searchParams.set('device',b.dataset.device)
     if(location.protocol.startsWith('http'))history.replaceState(null,'',url)
     renderDevice()
@@ -228,3 +255,43 @@ async function install(){
  }catch(e){if(controller.signal.aborted||!dialog.open)return;controller.abort();pending=null;openPanel('<h2>Couldn’t load your mix</h2><p>Check your connection and try downloading again.</p><button class="primary retry">Try again</button>');$('.retry').onclick=install}
 }
 $('.install').onclick=install
+
+function savedThemesPanel(){
+ const key=mac?'lockpayMacThemes1':'lockpayPhoneThemes1'
+ let themesHere=[]
+ try{
+  let saved=JSON.parse(localStorage.getItem(key)||'[]')
+  if(Array.isArray(saved))themesHere=saved.filter(t=>typeof t?.name==='string'&&t.name.length<=50&&Array.isArray(t.ids)&&t.ids.length&&t.ids.every(i=>Number.isInteger(i)&&i>=0&&i<(mac?40:themes.length)))
+ }catch{}
+ const box=document.createElement('section')
+ box.className='savedThemes'
+ box.innerHTML='<details><summary>My themes</summary><p>Save this mix by name in this browser. Loading a theme replaces the current mix.</p><form><input placeholder="Theme name" required maxlength="50" aria-label="Theme name"><button type="submit">Save mix</button></form><p role="status"></p><div class="savedList"></div></details>'
+ inside.querySelector('.mixlist').before(box)
+ const form=box.querySelector('form'), field=form.querySelector('input'), status=box.querySelector('[role=status]'),list=box.querySelector('.savedList')
+ form.querySelector('button').disabled=!mix.size
+ const write=next=>{
+  try{localStorage.setItem(key,JSON.stringify(next));themesHere=next;draw();return true}
+  catch{status.textContent='This browser could not save your changes.';return false}
+ }
+ function draw(){
+  list.replaceChildren()
+  box.querySelector('summary').textContent='My themes · '+themesHere.length
+  for(const t of themesHere){
+   const row=document.createElement('div'),use=document.createElement('button'),del=document.createElement('button')
+   use.textContent=t.name+' · '+t.ids.length+' sets'
+   use.onclick=()=>{mix.clear();t.ids.forEach(i=>mix.add(i));sync();showMix()}
+   del.textContent='Delete'
+   del.onclick=()=>{if(del.textContent==='Delete'){del.textContent='Confirm delete';return}
+     if(write(themesHere.filter(x=>x!==t)))status.textContent='Theme removed.'}
+   row.append(use,del);list.append(row)
+  }
+ }
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const name=field.value.trim()
+  if(!name||!mix.size){status.textContent='Name your mix and choose at least one set.';return}
+  if(themesHere.some(t=>t.name.toLowerCase()===name.toLowerCase())){status.textContent='Choose another name.';return}
+  if(write([{name,ids:[...mix]},...themesHere])){field.value='';status.textContent='Theme saved.'}
+ }
+ draw()
+}
