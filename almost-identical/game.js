@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), photos=[...document.querySelectorAll('.photo')];
-const points=[[[118,172]],[[448,548],[480,560]],[[259,269]],[[219,527]],[[571,317]],[[402,234]]];
+const points=[[[157, 78]], [[492, 232]], [[81, 190]], [[349, 111]], [[217, 466]], [[45, 118]]];
 const found=new Set();
 function draw(clue=-1){
   $('#score').textContent=found.size===6?'All six found!':found.size+' of 6 found';
