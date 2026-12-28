@@ -9,6 +9,7 @@ header,.intro,footer{background:#121714;color:white}header .width,.logo,.bar,.ac
 @media(max-width:530px){header .width{padding:18px 0}.logo{font-size:10px;gap:7px;letter-spacing:.06em}svg{width:48px}header a{font-size:12px}.two{grid-template-columns:minmax(0,1fr)}.inputs{grid-template-columns:1fr}.feature label{column-gap:10px;grid-template-columns:22px minmax(0,1fr) auto}.feature button{margin-left:32px}.feature b{font-size:16px}.feature strong{font-size:14px}.stat{font-size:14px}.intro .tag,.cap{font-size:11px}section,aside>div,dialog{padding:18px}#dock a{max-width:65%}.demo{padding:12px}}
 @media print{body>*:not(#paper){display:none!important}#paper{display:block!important;font-size:11pt;color:black;background:white}#paper h1{font-size:24pt;margin:22px 0}#paper h2{font-size:15pt;margin-top:14pt}#paper p{white-space:pre-wrap;overflow-wrap:anywhere}#paper div{page-break-inside:avoid}#paper small{margin-top:14px}body{background:white}}
 nav{display:flex;gap:10px 17px;flex-wrap:wrap;padding:0 0 19px}nav button{font-size:14px;border-bottom:1px solid #788b77}
+#walkLabel{display:block;margin-top:15px}#walkResult{padding:10px 0 14px}#walkResult .stat{border-top-color:#c8d2c4}#walkResult .stat:first-child{border:0}#walkAction[hidden]{display:none}.demo details{font-size:14px;border-top:1px solid #c8d2c4;padding-top:14px;margin-top:16px}#walkChoice{max-width:100%}
 </style></head>
 <body><header><div class="width"><a class="logo" href="https://hnfdevs.github.io/websites.html"><svg viewBox="0 0 254 100" aria-label="HNF"><path transform="matrix(1 0 -0.22 1 22 0)" fill="#d7fe46" d="M0 0H22V39H69V0H91L149 67V0H232L221 20H171V40H217L206 60H171V100H149L91 33V100H69V60H22V100H0Z"/></svg> DEVELOPMENT</a>
 <a href="https://hnfdevs.github.io/shawnee/">See the sites ↗</a></div></header>
@@ -89,7 +90,7 @@ for(const [i,g] of catalog.groups.entries()){
  flat.filter(x=>x.kind===g.kind).forEach(item=>{
   const amount=fees&&item.kind!=='check'?usd(item.price)+(item.kind==='month'?'/mo':''):item.kind==='check'?'Review':'';
   const card=document.createElement('div');card.className='feature';
-  card.innerHTML='<label><input type="checkbox" id="'+item.id+'"><b>'+item.title+'</b><strong>'+amount+'</strong><small>'+item.description+'</small></label><button type="button">'+(item.kind==='check'?'What to verify':'See example')+' →</button>';
+  card.innerHTML='<label><input type="checkbox" id="'+item.id+'"><b>'+item.title+'</b><strong>'+amount+'</strong><small>'+item.description+'</small></label><button type="button">'+(item.kind==='check'?'Try workflow':'See example')+' →</button>';
   card.querySelector('input').checked=saved.includes(item.id);
   card.querySelector('button').onclick=()=>example(item);
   section.append(card);
@@ -184,8 +185,9 @@ const demos={
 function example(item){
  const id=item.id,check=item.kind==='check',steps=checks[id];
  const willAdd=!$(id).checked;
- openBox(check?'Technical review only':'Sample · '+charges(item),item.title,'<p>'+item.description+'</p><div class="demo">'+(check?'<b>First question</b><p>'+steps[0]+'</p><h3>Before launch</h3><p>'+steps[1]+'</p>':demos[id])+'</div><div class="actions"><button class="solid" id="toggleAdd">'+(willAdd?(check?'Request a check':'Add to plan'):'Remove from plan')+'</button><button class="line" id="back">Back</button></div>');
+ openBox(check?'Technical review only':'Sample · '+charges(item),item.title,'<p>'+item.description+'</p><div class="demo">'+(check?workflowPanel(steps):demos[id])+'</div><div class="actions"><button class="solid" id="toggleAdd">'+(willAdd?(check?'Request a check':'Add to plan'):'Remove from plan')+'</button><button class="line" id="back">Back</button></div>');
  $('toggleAdd').onclick=()=>{$(id).checked=willAdd;compute();modal.close()};$('back').onclick=()=>modal.close();
+ if(check)walkthrough(id);
  if(id==='extraTool')calc();
  if(id==='guide'){const update=()=>text('sample',['Warm up with short putts before heading to the first tee.','Check the course map and let the group ahead clear the fairway.','Return your cart and bring rental clubs to the counter.'][$('stop').selectedIndex]);$('stop').onchange=update;update()}
  if(id==='gallery'){
@@ -241,4 +243,61 @@ window.onbeforeprint=()=>{if(!$('paper').innerHTML){$('paper').style.whiteSpace=
 compute();
 buttons('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView());
 buttons('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href').slice(1)).scrollIntoView()});
+
+// Demonstrations are temporary and use only fixed fictional records.
+function walkthrough(id){
+ const scenarios={
+  booking:['Visit time · sample Friday',['9 am','11 am','2 pm'],'Reserve sample slot','Cancel sample booking'],
+  payment:['Gift card amount',['$25','$50','$100'],'Test checkout','Test refund'],
+  crm:['Assign a catering inquiry',['Events team','Front desk','Manager'],'Assign and preview alert','Return to inbox'],
+  portal:['Preview a member view',['Family','Couple','Individual'],'Show renewal preview','Back to member page'],
+  mail:['After a visitor opts in',['Visit guide','Membership news','Group offers'],'Simulate unsubscribe','Restart with consent'],
+  cms:['Saturday hours',['9 am – 6 pm','10 am – 4 pm','Closed for weather'],'Apply example change','Undo change'],
+  analytics:['Choose a source',['Local search','Facebook','Newsletter'],'Include paid sales','Show inquiries only'],
+  jobs:['Preview staff permissions',['Hiring manager','Front desk','Site editor'],'Advance sample application','Undo status change']
+ };
+ const [caption,list,run,undo]=scenarios[id];
+ const label=$('walkLabel'),select=$('walkChoice'),action=$('walkAction');
+ label.textContent=caption;
+ list.forEach(name=>select.add(new Option(name,name)));
+ let active=false;
+ function show(){
+  const i=select.selectedIndex,name=select.value;
+  const v=(a,b)=>stat(a,b);
+  let s='';
+  action.textContent=active?undo:run;
+  if(id==='booking'){
+   select.disabled=active;
+   s=v('Open times',list.filter(t=>!active||t!==name).join(' · '))+v('Staff calendar',active?'Friday at '+name:'No visits yet')+v('Spots left',active?2:3);
+  }
+  if(id==='payment'){
+   select.disabled=active;
+   s=v('Gift card',name)+v('Test order',active?'Paid in demo':'Ready for test')+v('Test balance',active?name:'$0');
+  }
+  if(id==='crm')s=v('Request 104','Buffet · 40 guests')+v('Status',active?'Assigned':'New')+v('Owner',active?name:'Unassigned')+'<p>'+(active?'Sample notification to '+name+' · Check the event date and confirm capacity.':'The next assignment creates one staff notification.')+'</p>';
+  if(id==='portal'){
+   const rate=[110,90,60][i];
+   s=v(name+' plan','Member 004')+v('Pass valid through','May 31')+v('Monthly rate',usd(rate))+(active?v('Next prepaid year',usd(rate*10))+v('Difference vs. 12 payments',usd(rate*2)):'<p>Renewal choices open from the member’s own account.</p>');
+  }
+  if(id==='mail')s=v('Subscription',active?'Opted out':'Subscribed')+v('Queued messages',active?0:2)+'<p>'+(active?'The sample recipient has been removed from both queued messages.':'Day 1 · Welcome to '+name+'.<br>Day 7 · '+['Plan your first visit.','Compare payment options.','Choose your group size.'][i])+'</p>';
+  if(id==='cms')s=v('Draft',name)+v('Sample public page',active?name:'8 am – 5 pm')+v('Revision',active?'02 · rollback available':'01 · original');
+  if(id==='analytics'){
+   const [visits,leads,paid,avg]=[[240,24,8,150],[180,18,4,125],[100,22,10,120]][i];
+   s=v('Visits',visits)+v('Inquiries',leads)+v('Visit to inquiry',Math.round(100*leads/visits)+'%');
+   if(active)s+=v('Paid jobs',paid)+v('Sales',usd(paid*avg))+v('Inquiry to paid',(paid*100/leads).toFixed(1)+'%');
+  }
+  if(id==='jobs'){
+   action.hidden=i!==0;
+   s=i===0?v('Application 027','Seasonal associate')+v('Availability','Weekends')+v('Stage',active?'Interview':'New'):'<p>Applicant details are hidden for this staff role. Only designated hiring staff can review the sample application.</p>';
+  }
+  $('walkResult').innerHTML=s;
+ }
+ select.onchange=()=>{active=false;show()};
+ action.onclick=()=>{active=!active;show()};
+ show()
+}
+function workflowPanel(steps){
+ return '<div class="cap">Interactive example · Fictional data</div><p class="fine">Nothing is sent, charged or saved. Closing resets this example.</p><label for="walkChoice" id="walkLabel"></label><select id="walkChoice"></select><div id="walkResult" aria-live="polite"></div><button type="button" class="outline" id="walkAction"></button><details><summary>What needs to be checked?</summary><p>'+steps[0]+'</p><p>'+steps[1]+'</p></details>';
+}
+
 </script></body></html>
