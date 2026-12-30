@@ -1,0 +1,50 @@
+:root{color-scheme:dark;--paper:#fff9e9;--lime:#dbf5ac;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--paper);background:#072d2e}
+*{box-sizing:border-box}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;margin:0;isolation:isolate}
+.pond{position:fixed;inset:0;z-index:-1;background:linear-gradient(#011e27a6,transparent 24%,transparent 80%,#011821a6),url(pond.jpg) center/100% 100% no-repeat}
+a{display:inline-flex;align-items:center;gap:.65rem;color:inherit;text-decoration:none;font-weight:600;min-height:44px}
+a:hover{color:var(--lime);text-decoration:underline;text-underline-offset:.28em}
+:focus-visible{outline:3px solid var(--lime);outline-offset:5px}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,3vh,36px) 5.4vw;font-size:.93rem;text-shadow:0 2px 6px #021e26}
+.brand img{border-radius:24%;box-shadow:0 4px 14px #001d2377,0 0 0 1px #ffffff6b}
+header span{font-size:1.15rem}
+main{flex:1;display:grid;align-items:center;grid-template-columns:1.38fr 1fr;gap:5vw;width:min(77vw,1160px);margin:auto;padding:16px 0 4vh}
+section{padding-bottom:5vh;text-shadow:0 2px 16px #002626}
+.eyebrow,#number{font-size:clamp(.7rem,.9vw,.82rem);line-height:1.6;letter-spacing:.16em;font-weight:750;color:var(--lime);text-transform:uppercase}
+h1,.intro,#caption{font-family:Georgia,"Times New Roman",serif}
+h1{font-size:clamp(60px,7.4vw,114px);font-style:italic;letter-spacing:-.055em;font-weight:500;line-height:1.08;margin:.13em 0 .24em}
+p,figure{margin:0}
+.intro{font-size:clamp(23px,2.46vw,38px);line-height:1.25;letter-spacing:-.026em;margin-bottom:.7em}
+.copy{font-size:clamp(16px,1.36vw,20px);color:#daefea;max-width:41ch;text-wrap:pretty}
+.copy+.copy{margin-top:.8em}
+figure{justify-self:center}
+.viewer{display:flex;gap:clamp(10px,1.6vw,28px);align-items:center;justify-content:center}
+.device{width:min(31vh,23vw,328px);padding:6px;border-radius:16% / 7.6%;background:#091315;box-shadow:0 0 0 1px #c7e5dbb3,0 0 0 3px #496663,0 22px 52px #001919aa;overflow:hidden;touch-action:pan-y}
+.device img{display:block;width:100%;height:auto;aspect-ratio:1206/2622;border-radius:14% / 6.6%}
+button{appearance:none;cursor:pointer;width:46px;height:46px;background:#042e36a6;border:1px solid #dbfff680;border-radius:50%;color:var(--paper);padding:10px}
+button:hover{background:var(--paper);color:#083534}
+button svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+figcaption{display:flex;gap:.85em;align-items:center;justify-content:center;margin-top:20px;text-shadow:0 2px 7px #001e22}
+#caption{font-size:1.2rem}
+#number{font-variant-numeric:tabular-nums}
+footer{color:#cee6df;font-size:.84rem;padding-block:0 12px}
+@media(max-aspect-ratio:6/5){.pond{background-size:cover}}
+@media(max-width:960px) and (min-width:761px){main{width:89vw;gap:16px}h1{font-size:7.6vw}.device{width:min(30vh,25vw)}}
+@media(max-width:760px){
+ .pond{background:linear-gradient(#00292a7d,#00282b2e 60%,#02212787),url(pond.jpg) center top/auto 100% no-repeat}
+ header,footer{font-size:.82rem;padding:16px 6vw}.brand img{width:40px;height:40px}
+ main{display:flex;flex-direction:column;justify-content:center;width:100%;gap:32px;padding:20px 15px 32px}
+ section{text-align:center;padding:0}.eyebrow{font-size:.68rem;letter-spacing:.13em}
+ h1{font-size:clamp(46px,14.2vw,80px);margin:.22em 0}.intro{font-size:clamp(21px,5.85vw,28px)}
+ .copy{max-width:38ch;font-size:1rem;margin:auto;text-wrap:balance}.copy+.copy{margin-top:.65em}
+ .device{width:min(58vw,268px)}.viewer{gap:clamp(9px,4vw,25px)}button{width:44px;height:44px}
+ figcaption{margin-top:17px}
+}
+@media(max-width:355px){.viewer{gap:7px}.device{width:54vw}header{padding:12px}}
+nav{display:flex;gap:clamp(12px,2vw,32px)}
+.guide main{display:block;width:min(90%,760px);padding:28px 0 70px}
+.guide .pond{opacity:.36}
+.guide h1{font-size:clamp(2.75rem,6vw,4.8rem)}
+.guide h2{font:normal 1.8rem/1.2 Georgia,serif;margin:1.35em 0 .5em}
+.guide p:not(.eyebrow){font-size:1.08rem;line-height:1.7;color:#e5f2ec;margin:.8em 0}
+.guide article a{display:inline;text-decoration:underline;text-underline-offset:.22em;color:var(--lime);overflow-wrap:anywhere}

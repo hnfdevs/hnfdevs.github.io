@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Lotus Glade · Coming soon to iPhone and iPad</title>
+  <meta name="description" content="Turn the lotuses and guide each koi home in 100 pond puzzles across six gardens. Preview Lotus Glade, coming soon to iPhone and iPad from HNF Development.">
+  <meta name="theme-color" content="#062d2f">
+  <meta property="og:title" content="Lotus Glade · A koi puzzle game">
+  <meta property="og:description" content="A hundred ponds, six gardens and a new puzzle each day. Coming soon to iPhone and iPad.">
+  <meta property="og:image" content="https://hnfdevs.github.io/lotus-glade/pond.jpg">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="glade.css">
+</head>
+<body>
+  <div class="pond" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="../"><img src="icon.png" width="48" height="48" alt="">HNF Development</a>
+    <a href="../games.html">All games <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section aria-labelledby="title">
+      <p class="eyebrow">Coming soon to iPhone and iPad</p>
+      <h1 id="title">Lotus Glade</h1>
+      <p class="intro">Turn a lotus. Guide the koi home.</p>
+      <p class="copy">Each flower turns four spaces at once. Can you bring every koi to its matching ring before you run out of turns?</p>
+      <p class="copy">Explore 100 ponds through rain and snow. Come back for a new puzzle each day.</p>
+    </section>
+    <figure aria-label="Preview the six gardens" aria-roledescription="carousel" tabindex="0">
+      <div class="viewer">
+        <button id="prev" aria-label="Previous garden" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="device"><img src="bamboo.jpg" alt="Pink clockwise and blue counterclockwise lotuses around three koi in the bamboo grove." id="screen" width="602" height="1308"></div>
+        <button id="next" aria-label="Next garden" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <figcaption aria-live="polite" aria-atomic="true"><span id="number">02 / 06</span><span id="caption">Bamboo grove</span></figcaption>
+    </figure>
+  </main>
+  <footer><span>© HNF LLC</span><nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:hnfdevs@gmail.com?subject=Lotus%20Glade">Contact</a></nav></footer>
+  <script src="glade.js"></script>
+</body>
+</html>
