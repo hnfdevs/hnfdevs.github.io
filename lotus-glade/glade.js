@@ -14,7 +14,7 @@ let current = 1;
 function move(delta) {
   current = (current + delta + scenes.length) % scenes.length;
   const [file, name, description] = scenes[current];
-  screenImage.src = file + '.jpg';
+  screenImage.src = file + '.jpg?v=silk6';
   screenImage.alt = description;
   document.querySelector('#caption').textContent = name;
   document.querySelector('#number').textContent = '0' + (current + 1) + ' / 06';
